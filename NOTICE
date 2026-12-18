@@ -1,0 +1,84 @@
+Bygga is an independent, unofficial project. It is not affiliated with,
+sponsored or endorsed by Inter IKEA Systems B.V. or any IKEA company.
+
+The MIT license in LICENSE covers Bygga's own code, drawings and voice clips.
+It grants no rights in anyone else's trademarks: IKEA, the IKEA logo and IKEA
+product names (KALLAX, BILLY, MALM and the rest) are trademarks of Inter IKEA
+Systems B.V., used here only to say which product a guide is for.
+
+IKEA's product listings are not part of this repository. scripts/ikea/fetch.ts
+downloads them for local use, and only the catalog rows derived from them
+(names, product types and sizes in src/data) ship with the app.
+
+Assembly guides are generated drawings, not IKEA's instructions. Always check
+them against the official manual that comes with the product.
+
+Brickly is a modified Bygga prototype for an original brick cabin. The furniture catalogue and its public drawings and voice assets are not shipped. This fork is not affiliated with, sponsored by, or endorsed by the LEGO Group. LEGO is a trademark of the LEGO Group. The original cabin is an illustrative model, not an official LEGO set or certified assembly plan.
+
+The bundled Noto Sans and Noto Sans Display font files are licensed under the
+SIL Open Font License 1.1, included in public/NOTO-SANS-OFL.txt and
+public/NOTO-SANS-DISPLAY-OFL.txt.
+
+Brickly LDraw data integration
+Selected OMR models 7808-1, 4837-1 (Locomotive B model), 4838-1 are by Ken Drew [Ken], with 7808 OMR preparation by Johann Eisner [technicbasics]. Model headers declare CCAL 2.0, which is CC BY 2.0: https://creativecommons.org/licenses/by/2.0/ .
+Official LDraw geometry files retain their author and license headers. Complete file attribution, source URLs and hashes: public/ldraw/ATTRIBUTION.md and dependencies.json. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/ .
+Adaptations: Chinese guide text, normalized model line endings, offline geometry compilation, expanded child-model steps and animated assembly joins. The source community step order is not an official LEGO instruction reproduction. Official PDFs were reviewed locally and are linked, not redistributed.
+LDraw is a trademark owned and licensed by the Estate of James Jessiman. LEGO is a registered trademark of the LEGO Group. Neither organization endorses this prototype.
+
+Ten-model expansion
+Additional licensed OMR sets: 10349 (Chris Böhnke), 40782 and 40783 (Rene Rechthaler, with embedded contributors), 31153 (Marc Belanger), 10315 (Orion Pobursky), 10298 (Philippe Hurbain), 40440 (Vincent Messenet). See public/ldraw/ATTRIBUTION.md for every model, embedded geometry and dependency author, exact license and source URL. Some dependencies are licensed, unreleased Parts Tracker files, explicitly recorded; they are not represented as official releases. LDCad generated path geometry is retained with its source license. Source instance counts can differ from official retail counts. Community steps are not an exact official instruction sequence.
+
+Standard cross-bore contact checking
+The offline collision checker adapts the perimeter coordinates of LDraw
+axl5hol8.dat, Technic Axle Hole Rounded Perimeter, by Magnus Forsberg [MagFors],
+licensed under CC BY 4.0: https://creativecommons.org/licenses/by/4.0/ .
+Source: public/ldraw/library/p/axl5hol8.dat, retained with its original header.
+Adaptations: a two-dimensional boundary/contact shell and nonconvex cavity probes
+in scripts/physical/sweep.ts. These changes do not modify the source geometry.
+
+Interactive orbit simplification uses meshoptimizer.
+
+MIT License
+
+Copyright (c) 2016-2026 Arseny Kapoulkine
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+fflate
+MIT License
+
+Copyright (c) 2026 Arjun Barrett
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

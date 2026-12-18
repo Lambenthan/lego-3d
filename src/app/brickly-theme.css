@@ -1,0 +1,45 @@
+/* Shared catalog and assembly-workspace design tokens. */
+.site.brick-home, .guide.catalog-guide, .model-load.guide-loading {
+  --paper: #ffffff;
+  --page: #f5f6f7;
+  --ink: #20252b;
+  --ink-2: #56616d;
+  --ink-3: #65707b;
+  --line: #e0e4e8;
+  --line-2: #cbd1d7;
+  --control: #7c858f;
+  --sunk: #edf0f2;
+  --accent: #f3cc32;
+  --accent-hover: #e8bd19;
+  --accent-soft: #fff4c8;
+  --accent-ink: #20252b;
+  --accent-edge: #887018;
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 20px;
+  --s6: 24px;
+  --s8: 32px;
+  --s10: 40px;
+  --s12: 48px;
+  --s16: 64px;
+  --small: 14px;
+  --body: 16px;
+  --lead: 18px;
+  --card-title: 20px;
+  --section-title: clamp(24px, 2.4vw, 32px);
+  --feature-title: clamp(32px, 3.6vw, 48px);
+  --radius: 8px;
+  --radius-lg: 16px;
+  --gutter: 32px;
+  --duration: 200ms;
+  --ease: cubic-bezier(.22, 1, .36, 1);
+  --hover-shadow: 0 8px 24px -16px rgb(32 37 43 / 18%);
+}
+
+/* One text identity across the catalog and guide. */
+.site.brick-home .brand-wordmark, .guide.catalog-guide .brand-wordmark { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 0; line-height: 1; letter-spacing: 0; white-space: nowrap; }
+.brand-wordmark .brand-name { font-family: var(--font-noto), "PingFang SC", sans-serif; font-size: 23px; font-weight: 800; letter-spacing: .02em; }
+.brand-wordmark .brand-roman { font-family: var(--font-display), sans-serif; font-size: 9px; font-weight: 800; letter-spacing: .08em; opacity: .72; }
+@media (max-width: 900px) { .brand-wordmark .brand-name { font-size: 20px; } .brand-wordmark .brand-roman { font-size: 8px; } }

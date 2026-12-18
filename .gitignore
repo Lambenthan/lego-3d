@@ -1,0 +1,10 @@
+node_modules/
+.next/
+out/
+release/*
+!release/web.brk
+!release/starter.brk
+*.tsbuildinfo
+next-env.d.ts
+.env*
+.DS_Store

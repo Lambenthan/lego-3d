@@ -1,0 +1,30 @@
+{
+  "updatedAt": "2026-11-02T06:27:18.257523+00:00",
+  "scopeComplete": true,
+  "allModelsPlayable": false,
+  "directorySnapshotComplete": true,
+  "directoryEntries": 1470,
+  "uniqueSetNumbers": 1463,
+  "additionalSetVariants": 7,
+  "declaredModels": 1836,
+  "identifiedModelUrls": 1836,
+  "sourceFilesObtained": 1836,
+  "states": {
+    "ready-preview": 455,
+    "ready-guide": 1364,
+    "blocked-source-audit": 10,
+    "compile-failed": 7
+  },
+  "availableModels": 1819,
+  "availableSets": 1451,
+  "availableDirectoryEntries": 1458,
+  "guides": 1364,
+  "previews": 455,
+  "unavailableModels": 17,
+  "uniqueDownloadedContents": 1830,
+  "entryRecords": 1470,
+  "sourceGaps": 611,
+  "stepsAreCommunityData": true,
+  "officialManualPageByPageCertified": false,
+  "physicalAssemblyCertified": false
+}

@@ -1,0 +1,61 @@
+name: LEGO 3D Pages
+on:
+  workflow_dispatch:
+    inputs:
+      library:
+        description: Include the full model library from release models-v1
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/configure-pages@v5
+        id: pages
+      - run: npm ci --no-audit --no-fund
+      - name: Fetch the pinned model library
+        if: inputs.library
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download models-v1 --pattern library.brk --dir release
+          sha256sum --check library.sha256
+      - name: Export static pages
+        env:
+          NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          FULL: ${{ inputs.library }}
+        run: |
+          if [ "$FULL" = "true" ]; then
+            npm run pages
+            node scripts/share/verify-pages.mjs
+          else
+            npm run pages:lite
+            node scripts/share/verify-pages.mjs --lite
+          fi
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: release/pages
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment

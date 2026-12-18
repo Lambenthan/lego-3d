@@ -1,0 +1,30 @@
+/* Additions for the brick fork. Original globals.css and guide.css are unchanged. */
+.brick-modes{position:absolute;top:20px;right:20px;z-index:3;display:flex;gap:6px}
+.brick-modes .chip{font-size:13px;min-height:36px}
+.brick-origin{position:absolute;left:24px;bottom:22px;z-index:2;color:var(--ink-3);font-size:12px;pointer-events:none}
+.brick-origin a{pointer-events:auto;text-decoration:underline;text-underline-offset:3px}
+.brick-help-text{padding:8px 0 18px}.brick-help-text h3{font-size:17px;margin:24px 0 8px}.brick-help-text p{font-size:15px;color:var(--ink-2);line-height:1.75;margin:0}
+.brick-help .overview-grid{display:block;padding:0 24px 24px;overflow:auto}.brick-help .cover-note{font-size:12px;line-height:1.65}
+.brick-help .overview-head h2{font-size:25px}
+.brick-info{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--ink-3);margin-top:18px}
+.brick-info a{text-decoration:underline;text-underline-offset:3px}.brick-hint{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);font-size:12px;color:var(--ink-3);pointer-events:none;white-space:nowrap}
+.brick-zoom{position:absolute;right:18px;bottom:22px;display:flex;gap:7px;z-index:3}
+.brick-zoom .icon-btn{font-size:22px;width:36px;height:36px}
+.brick-help .overview{max-width:560px}.brick-help .overview-head{padding-bottom:0}
+.brick-loading{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;color:var(--ink-3);font-size:14px;background:#fff;z-index:2}
+.brick-loading[hidden]{display:none}.brick-error{padding:40px;line-height:1.8;text-align:center;color:var(--ink-2)}
+@media(max-width:900px){.brick-modes{top:12px;right:12px;gap:4px}.brick-modes .chip{font-size:12px;height:32px;min-height:32px;padding:0 10px}.brick-origin{left:16px;bottom:14px;font-size:10px}.brick-hint{font-size:10px;bottom:15px}.brick-zoom{right:12px;bottom:12px;gap:5px}.brick-zoom .icon-btn{width:32px;height:32px;font-size:20px}.brick-help .overview-grid{padding:0 20px 20px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+@media(max-width:900px){.tb-actions .brick-overview{display:inline-grid!important}.stage-ctl .pill-btn{padding:0 10px;font-size:12px}}
+@media(max-width:640px){.brick-origin{display:none}}
+.drag-hint{bottom:72px}
+
+.tb-actions .brick-models{display:inline-grid!important;font-size:11px;font-weight:700}.model-load{min-height:100dvh;display:flex;gap:24px;align-items:center;justify-content:center;flex-direction:column}.model-load h1{font-size:18px}.model-options{display:grid!important;gap:12px!important;padding-top:20px!important}.model-option{display:grid;gap:6px;border:1px solid var(--line);border-radius:18px;padding:18px;color:var(--ink);text-decoration:none}.model-option:hover,.model-option.selected{background:var(--paper);border-color:var(--ink)}.model-option span{font-size:13px;color:var(--ink-3)}.model-option i{font-size:12px;font-style:normal;margin-top:6px}.model-source{font-size:13px;line-height:1.65;color:var(--ink-2)}.model-source p{margin:12px 0}.model-source ul{padding-left:18px}.model-source li{margin:8px 0}.model-source a{text-decoration:underline}.model-source .cover-links{flex-wrap:wrap}@media(max-width:640px){.tb-actions{gap:1px}.tb-actions .brick-models{width:30px}.topbar{gap:8px}}
+
+.product-name{text-wrap:balance}
+
+.tb-actions .brick-models{white-space:nowrap;line-height:1}
+.model-open{display:grid;gap:7px;text-decoration:none;color:inherit}.model-open b{font-size:20px}.model-year{font-weight:700;color:var(--ink)!important}.model-source-link{font-size:12px;color:var(--ink-3);text-underline-offset:3px;margin-top:9px}.model-gap,.model-gaps{font-size:12px;line-height:1.6;background:#fff4d7;border:1px solid #efdfac;border-radius:12px;padding:10px;margin:6px 0 0;color:var(--ink-2)}.model-complete{font-size:12px;color:var(--ink-3);margin:5px 0}.model-gaps ul{margin-bottom:0}.model-options{grid-template-columns:1fr}.brick-help .overview:has(.model-options){max-width:800px}@media(min-width:720px){.model-options{grid-template-columns:1fr 1fr}.model-options>.cover-note{grid-column:1/-1}}
+.stats > div { min-width: 0; padding: 14px 12px 13px; }
+.stats dd { font-size: 19px; white-space: normal; overflow-wrap: anywhere; line-height: 1.35; }
+.stats { grid-template-columns: 1.25fr 1fr .95fr; }
