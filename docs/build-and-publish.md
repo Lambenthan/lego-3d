@@ -2,7 +2,7 @@
 
 ## 从源码构建
 
-在包含 `package.json` 的仓库根目录运行以下命令。构建脚本示例适用于 macOS 或 Linux。预构建启动包的使用方法见 [README](../README.md#在本地运行)。
+在包含 `package.json` 的仓库根目录运行以下命令。构建脚本示例适用于 macOS 或 Linux。预构建启动包的使用方法见 [README](../README.zh-CN.md#在本地运行)。
 
 ```sh
 npm ci

@@ -19,7 +19,7 @@
       const saved = localStorage.getItem('lego-3d-language');
       if (Object.hasOwn(previewLabels, saved)) return saved;
     } catch { /* Use the default when storage is unavailable. */ }
-    return 'zh-CN';
+    return 'en';
   }
   const host = new Promise(resolve=>{
     const observer = new MutationObserver(()=>{

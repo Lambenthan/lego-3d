@@ -3,9 +3,21 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { openPack } from './archive.mjs';
+import { creditArtifacts } from './credits.mjs';
 
 const root = 'release/pages';
 const lib = openPack(process.argv.includes('--lite') ? 'release/starter.brk' : 'release/library.brk');
+const catalog = JSON.parse(readFileSync('src/data/model-catalog.json'));
+const report = JSON.parse(readFileSync(root + '/omr/import-report.json'));
+const recordedCredits = new Map(report.entries.flatMap(entry => entry.models.map(model => [model.id, model])));
+const happyPlants = recordedCredits.get('10349-1');
+assert.equal(happyPlants.author, 'Chris Böhnke [KnightOfTarenta]');
+assert.match(happyPlants.license, /CC BY 4\.0/);
+const expectedCredits = creditArtifacts(catalog, JSON.parse(JSON.stringify(report)));
+assert.ok(readFileSync(root + '/ldraw/ATTRIBUTION.md', 'utf8') === expectedCredits.attribution, 'Model credit Markdown is out of date');
+const creditsPage = readFileSync(root + '/ldraw/ATTRIBUTION.html', 'utf8').replace(/<meta name="brickly-pack" content="[^"]+">/, '');
+assert.ok(creditsPage === expectedCredits.page, 'Model credit page is out of date');
+
 const seen = new Set();
 let checked = 0;
 for (const [id,keys] of Object.entries(lib.models)) {
@@ -36,6 +48,10 @@ for (const [id,keys] of Object.entries(lib.models)) {
         assert.equal(JSON.stringify(data)===gunzipSync(lib.get(key)).toString(),true,key);
         seen.add(key);
       }
+    }
+    if (key === '/ldraw/compiled/' + id + '.json.gz') {
+      const plan = JSON.parse(gunzipSync(frame));
+      assert.equal(recordedCredits.get(id)?.author, plan.spec.provenance.author, 'Incorrect model author: ' + id);
     }
     checked++;
   }

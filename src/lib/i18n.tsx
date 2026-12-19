@@ -4,15 +4,15 @@ import { createContext, useContext, useEffect, useMemo, useState, type ReactNode
 import { messages } from './messages';
 
 export const languages = {
-  'zh-CN': '简体中文',
   en: 'English',
+  'zh-CN': '简体中文',
   ja: '日本語',
 } as const;
 
 export type Locale = keyof typeof languages;
 export type Translate = (source: string, ...values: (string | number | undefined)[]) => string;
 
-const defaultLocale = 'zh-CN';
+export const defaultLocale: Locale = 'en';
 // Preserve the language preference stored by earlier versions.
 const preference = 'lego-3d-language';
 
@@ -32,7 +32,7 @@ function remember(locale: Locale) {
 
 function translator(locale: Locale): Translate {
   return (source, ...values) => {
-    const message = locale === defaultLocale ? source : messages[source]?.[locale] ?? source;
+    const message = locale === 'zh-CN' ? source : messages[source]?.[locale] ?? source;
     return message.replace(/\{(\d+)\}/g, (_, index) => String(values[Number(index)] ?? ''));
   };
 }

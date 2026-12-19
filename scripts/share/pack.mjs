@@ -1,4 +1,4 @@
-import {modelCredits} from './credits.mjs';
+import {creditArtifacts} from './credits.mjs';
 import {firstView} from './first-view.mjs';
 import {packedGeometry} from './coordinates.mjs';
 import { createHash } from 'node:crypto';
@@ -99,12 +99,15 @@ if (!process.argv.includes('--library')) {
     small.add(key,read(key));
   }
   small.add('/thumbs/little-cabin.avif',read('thumbs/little-cabin.avif'));
-  for (const key of ['ldraw/dependencies.json','omr/import-report.json','ldraw/ATTRIBUTION.md',
+  for (const key of ['ldraw/dependencies.json',
     'ldraw/library/CAlicense.txt','ldraw/library/CALicense4.txt','ldraw/library/CAreadme.txt',
     'ldraw/physical-motion-LICENSE.md','ldraw/physical-motion-source.json']) {
     if (!existsSync('public/' + key)) throw Error('Missing credit: ' + key);
     small.add('/' + key, read(key), true);
   }
-  small.add('/ldraw/ATTRIBUTION.html',modelCredits(catalog),true);
+  const credits = creditArtifacts(catalog, json('public/omr/import-report.json'));
+  small.add('/ldraw/ATTRIBUTION.md', Buffer.from(credits.attribution), true);
+  small.add('/ldraw/ATTRIBUTION.html', Buffer.from(credits.page), true);
+  small.add('/omr/import-report.json', Buffer.from(JSON.stringify(credits.report)), true);
   small.finish();
 }

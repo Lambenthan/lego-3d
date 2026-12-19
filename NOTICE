@@ -26,7 +26,7 @@ Adaptations: Chinese guide text, normalized model line endings, offline geometry
 LDraw is a trademark owned and licensed by the Estate of James Jessiman. LEGO is a registered trademark of the LEGO Group. Neither organization endorses this prototype.
 
 Ten-model expansion
-Additional licensed OMR sets: 10349 (Chris Böhnke), 40782 and 40783 (Rene Rechthaler, with embedded contributors), 31153 (Marc Belanger), 10315 (Orion Pobursky), 10298 (Philippe Hurbain), 40440 (Vincent Messenet). See public/ldraw/ATTRIBUTION.md for every model, embedded geometry and dependency author, exact license and source URL. Some dependencies are licensed, unreleased Parts Tracker files, explicitly recorded; they are not represented as official releases. LDCad generated path geometry is retained with its source license. Source instance counts can differ from official retail counts. Community steps are not an exact official instruction sequence.
+Additional licensed OMR sets: 10349 (Chris Böhnke [KnightOfTarenta], CC BY 4.0), 40782 and 40783 (Rene Rechthaler, with embedded contributors), 31153 (Marc Belanger), 10315 (Orion Pobursky), 10298 (Philippe Hurbain), 40440 (Vincent Messenet). See public/ldraw/ATTRIBUTION.md for every model, embedded geometry and dependency author, exact license and source URL. Some dependencies are licensed, unreleased Parts Tracker files, explicitly recorded; they are not represented as official releases. LDCad generated path geometry is retained with its source license. Source instance counts can differ from official retail counts. Community steps are not an exact official instruction sequence.
 
 Standard cross-bore contact checking
 The offline collision checker adapts the perimeter coordinates of LDraw
