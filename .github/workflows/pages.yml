@@ -1,4 +1,4 @@
-name: LEGO 3D Pages
+name: LBricks Pages
 on:
   workflow_dispatch:
     inputs:

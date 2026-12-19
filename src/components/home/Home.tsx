@@ -19,7 +19,7 @@ import { ProductCard } from './Sections';
 export default function Home({ query, category, year = 'all', pieces = 'all', sort = 'year-desc', snapshot = false }: ProductFilters & {snapshot?:boolean}) {
   const { t, locale } = useLanguage();
   useEffect(() => { performance.mark("brickly-home-ready"); }, []);
-  useEffect(() => { document.title = `${BRAND.name} · ${t("交互拼搭指南")}`; }, [t]);
+  useEffect(() => { document.title = `${t(BRAND.name)} · ${t("交互拼搭指南")}`; }, [t]);
   const incoming = JSON.stringify([query, category, year, pieces, sort]);
   const [previous, setPrevious] = useState(incoming);
   const [filters, setFilters] = useState(() => normalizeProductFilters({ query, category, year, pieces, sort }));
@@ -126,7 +126,7 @@ export default function Home({ query, category, year = 'all', pieces = 'all', so
 
       <section className="original-section" id="original" aria-labelledby="original-title"><div className="home-container"><div className="section-heading"><h2 id="original-title">{t("原创拼搭，也有一席之地。")}</h2><span>{t("独立设计，单独收藏。")}</span></div>{ORIGINAL_MODELS.map(model => <div className="original-card" key={model.id}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={previewPath(model.id)} alt={t("{0}原创模型", t(model.name))} width={1080} height={780} loading="lazy" decoding="async"/><div className="original-copy"><span className="original-label">{BRAND.name} {t("原创")}</span><h3>{t(model.name)}</h3><p>{t("{0} 块积木，{1} 步原创教程。", model.parts, model.steps)}</p></div><Link href={localizedHref(modelHref(model.id), locale)} className="catalog-button catalog-button-outline" prefetch={false}>{t("查看原创指南")} <IArrowRight className="od-icon"/></Link>
+        <img src={previewPath(model.id)} alt={t("{0}原创模型", t(model.name))} width={1080} height={780} loading="lazy" decoding="async"/><div className="original-copy"><span className="original-label">{t(BRAND.name)} {t("原创")}</span><h3>{t(model.name)}</h3><p>{t("{0} 块积木，{1} 步原创教程。", model.parts, model.steps)}</p></div><Link href={localizedHref(modelHref(model.id), locale)} className="catalog-button catalog-button-outline" prefetch={false}>{t("查看原创指南")} <IArrowRight className="od-icon"/></Link>
       </div>)}</div></section>
       <section className="how-section home-container" id="how" aria-labelledby="how-title"><div className="section-heading"><h2 id="how-title">{t("选好套装，然后开始拼搭。")}</h2></div><ol className="catalog-how">{[[t("找到套装"), t("按主题、名称或编号找到想拼的产品。")], [t("核对零件"), t("打开指南，核对零件清单并备齐积木。")], [t("逐步拼搭"), t("旋转查看、暂停重播，按自己的节奏完成。")]].map(([title, text], index) => <li key={title}><span className="how-number">0{index + 1}</span><div><h3>{title}</h3><p>{text}</p></div></li>)}</ol><p className="progress-note">{t("当前浏览器自动保存进度，下次打开接着拼。")}</p></section>
     </main>

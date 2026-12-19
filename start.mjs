@@ -75,6 +75,6 @@ createServer((req,res)=>{
     else res.writeHead(500).end('Resource unavailable');
   }
 }).listen(port,'127.0.0.1',function(){
-  console.log('LEGO 3D http://127.0.0.1:' + this.address().port + '/ (' +
+  console.log('LBricks http://127.0.0.1:' + this.address().port + '/ (' +
     Object.keys((library ?? starter).models).length + ' LDraw + original cabin)');
 });

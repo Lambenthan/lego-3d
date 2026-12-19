@@ -2,7 +2,7 @@
 export const messages: Record<string, { en: string; ja: string }> = {
   "界面语言": { en: "Language", ja: "表示言語" },
   "交互拼搭指南": { en: "Interactive building guides", ja: "インタラクティブ組み立てガイド" },
-  "LEGO 3D 拼搭指南首页": { en: "LEGO 3D home", ja: "LEGO 3D ホーム" },
+  "LBricks拼搭指南首页": { en: "LBricks home", ja: "LBricks ホーム" },
   "跳到主要内容": { en: "Skip to main content", ja: "メインコンテンツへ移動" },
   "主导航": { en: "Main navigation", ja: "メインナビゲーション" },
   "全部套装": { en: "All sets", ja: "すべてのセット" },
@@ -308,7 +308,7 @@ export const messages: Record<string, { en: string; ja: string }> = {
   "装入路径待校正，当前显示安装位置。": { en: "The insertion path needs review. Showing the final placement.", ja: "挿入経路の確認が必要です。取り付け後の位置を表示しています。" },
   "积木三维模型，可以拖动旋转，滚轮或双指缩放": { en: "3D model. Drag to rotate, scroll or pinch to zoom.", ja: "3D モデル。ドラッグで回転、スクロールまたはピンチで拡大・縮小。" },
   "关于与版权": { en: "About and licensing", ja: "プロジェクトとライセンス" },
-  "LEGO 3D 是独立的积木拼搭演示项目，与 LEGO Group 无隶属关系。LEGO 为其权利人的商标。": { en: "LEGO 3D is an independent building demo unaffiliated with the LEGO Group. LEGO is a trademark of its owner.", ja: "LEGO 3D は LEGO Group と関係のない独立した組み立てデモです。LEGO は権利者の商標です。" },
+  "LBricks是独立的积木拼搭项目。LEGO® 是 LEGO 集团的商标。LEGO 集团未赞助、授权或背书本项目。": { en: "LBricks is an independent brick building project. LEGO® is a trademark of the LEGO Group, which does not sponsor, authorize, or endorse this project.", ja: "LBricks は独立した組み立てプロジェクトです。LEGO® は LEGO Group の商標であり、LEGO Group は本プロジェクトを後援、承認、推奨していません。" },
   "项目代码基于 Bygga，原作者 Hassan & Youssef，使用 MIT 许可。": { en: "The code is based on Bygga by Hassan and Youssef and is licensed under MIT.", ja: "コードは Hassan と Youssef の Bygga を基にしており、MIT ライセンスを適用しています。" },
   "完整代码许可": { en: "Code license", ja: "コードのライセンス" },
   "版权声明": { en: "Copyright notice", ja: "著作権表示" },

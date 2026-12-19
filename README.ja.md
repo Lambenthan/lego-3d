@@ -1,18 +1,18 @@
-# LEGO 3D
+# LBricks
 
 [简体中文](README.md) · [English](README.en.md) · **日本語**
 
-**モデルを回転させながら読める LEGO 組み立てガイド。**
+**モデルを回転させながら読める、ブロックの組み立てガイド。**
 
-セット番号でモデルを探し、一覧でパーツをそろえ、取り付け位置を好きな角度から確認できます。カラーと線画を切り替え、アニメーション付きの手順は再生し直せます。途中でページを閉じても、次回は続きから再開できます。
+LEGO® セット番号でモデルを探し、一覧でパーツをそろえ、取り付け位置を好きな角度から確認できます。カラーと線画を切り替え、アニメーション付きの手順は再生し直せます。途中でページを閉じても、次回は続きから再開できます。
 
-**[LEGO 3D を開く](https://lambenthan.github.io/lego-3d/?lang=ja)** · [ハッピープランツ 10349 を試す](https://lambenthan.github.io/lego-3d/?model=10349-1&lang=ja) · [操作動画（中国語の画面）](docs/media/walkthrough.mp4?raw=1)
+**[LBricks を開く](https://lambenthan.github.io/lbricks/?lang=ja)** · [ハッピープランツ 10349 を試す](https://lambenthan.github.io/lbricks/?model=10349-1&lang=ja) · [操作動画（中国語の画面）](docs/media/walkthrough.mp4?raw=1)
 
-[![LEGO 3D で描画したツリーハウス 21318。枝葉、木の上の小屋、階段が見える](docs/media/tree-house.webp)](https://lambenthan.github.io/lego-3d/?model=21318-1&lang=ja)
+[![LBricks で描画したツリーハウス 21318。枝葉、木の上の小屋、階段が見える](docs/media/tree-house.webp)](https://lambenthan.github.io/lbricks/?model=21318-1&lang=ja)
 
 *ツリーハウス 21318 · ガイドのパーツ 2,952 個 · 全 1,397 ステップ。画像からガイドを開けます。*
 
-完全版には **1,451 のセット番号と 1,819 のコミュニティモデル**が収録されています。うち 1,364 モデルは組み立て手順付きで、455 モデルは完成形とパーツ一覧を確認できます。初めて試すなら、47 個のブロックを 12 ステップで組み立てるオリジナルの [森の小屋](https://lambenthan.github.io/lego-3d/?model=little-cabin&lang=ja) が手頃です。
+完全版には **1,451 のセット番号と 1,819 のコミュニティモデル**が収録されています。うち 1,364 モデルは組み立て手順付きで、455 モデルは完成形とパーツ一覧を確認できます。初めて試すなら、47 個のブロックを 12 ステップで組み立てるオリジナルの [森の小屋](https://lambenthan.github.io/lbricks/?model=little-cabin&lang=ja) が手頃です。
 
 ## 使い方
 
@@ -20,7 +20,7 @@
 
 ### 1. セットを探す
 
-[セットカタログ](https://lambenthan.github.io/lego-3d/?lang=ja#models) の検索欄に `10349` または **ハッピープランツ** と入力します。Enter キーを押し、**組み立てガイドを開く** を選びます。テーマ、発売年、パーツ数でも絞り込めます。カードには手順数、または完成モデルを閲覧できることが表示されます。
+[セットカタログ](https://lambenthan.github.io/lbricks/?lang=ja#models) の検索欄に `10349` または **ハッピープランツ** と入力します。Enter キーを押し、**組み立てガイドを開く** を選びます。テーマ、発売年、パーツ数でも絞り込めます。カードには手順数、または完成モデルを閲覧できることが表示されます。
 
 ![日本語のセットカタログ。左に絞り込み、右にセットカードが並ぶ](docs/media/catalog.ja.jpg)
 
@@ -56,12 +56,12 @@
 Node.js 22.22 以降を使います。リポジトリにはビルド済みのスターター版が含まれ、npm の依存関係をインストールせずに起動できます。
 
 ```sh
-git clone https://github.com/Lambenthan/lego-3d.git
-cd lego-3d
+git clone https://github.com/Lambenthan/lbricks.git
+cd lbricks
 node start.mjs
 ```
 
-[127.0.0.1:4174](http://127.0.0.1:4174/?lang=ja) を開きます。スターター版にはツリーハウスやハッピープランツなど 5 セットと、オリジナルの森の小屋があります。カタログの **インストール済みのみ** を選ぶと確認できます。全モデルを使うには [models-v1 の library.brk](https://github.com/Lambenthan/lego-3d/releases/download/models-v1/library.brk) をダウンロードして `release/` に置き、サーバーを再起動します。
+[127.0.0.1:4174](http://127.0.0.1:4174/?lang=ja) を開きます。スターター版にはツリーハウスやハッピープランツなど 5 セットと、オリジナルの森の小屋があります。カタログの **インストール済みのみ** を選ぶと確認できます。全モデルを使うには [models-v1 の library.brk](https://github.com/Lambenthan/lbricks/releases/download/models-v1/library.brk) をダウンロードして `release/` に置き、サーバーを再起動します。
 
 ## ビルドと公開
 
@@ -69,6 +69,6 @@ node start.mjs
 
 ## 出典とライセンス
 
-LEGO 3D は Bygga と LDraw のコミュニティデータを基にした独立の学習プロジェクトで、LEGO Group とは関係ありません。手順はコミュニティ由来で、実物の組み立てによる認証はありません。アプリコードは [MIT ライセンス](LICENSE)、CAD モデルとパーツはそれぞれの原典のライセンス、接続・動作・組み立て視点の派生データは [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) に従います。
+LBricks は Bygga と LDraw のコミュニティデータを基にした独立の学習プロジェクトで、LEGO Group とは関係ありません。手順はコミュニティ由来で、実物の組み立てによる認証はありません。アプリコードは [MIT ライセンス](LICENSE)、CAD モデルとパーツはそれぞれの原典のライセンス、接続・動作・組み立て視点の派生データは [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) に従います。
 
-画像と動画は本プロジェクトの画面を収録したものです。掲載モデルの原典は [LDraw ツリーハウス 21318](https://library.ldraw.org/omr/sets/1286) と [LDraw ハッピープランツ 10349](https://library.ldraw.org/omr/sets/4513) です。使用したモデルのバージョン、作者、ライセンスは [モデルとパーツのクレジット](https://lambenthan.github.io/lego-3d/ldraw/ATTRIBUTION.html) と [NOTICE](NOTICE) を参照してください。
+画像と動画は本プロジェクトの画面を収録したものです。掲載モデルの原典は [LDraw ツリーハウス 21318](https://library.ldraw.org/omr/sets/1286) と [LDraw ハッピープランツ 10349](https://library.ldraw.org/omr/sets/4513) です。使用したモデルのバージョン、作者、ライセンスは [モデルとパーツのクレジット](https://lambenthan.github.io/lbricks/ldraw/ATTRIBUTION.html) と [NOTICE](NOTICE) を参照してください。

@@ -74,7 +74,7 @@ export default function GuideApp({modelId}:{modelId:string}) {
     return()=>{alive=false;abort.abort();};
   },[modelId, known]);
   const selected=ALL_MODEL_VARIANTS.find(v=>v.id===modelId);
-  if(!loaded)return <main className="model-load guide-loading" role="status"><p>{BRAND.name}</p>{!loadError&&selected&&
+  if(!loaded)return <main className="model-load guide-loading" role="status"><p>{t(BRAND.name)}</p>{!loadError&&selected&&
     // eslint-disable-next-line @next/next/no-img-element
     <img src={asset(`/thumbs/${ALL_MODEL_VARIANTS.find(m=>m.groupNumber===selected.groupNumber)?.id}.avif`)} alt="" width="280" height="202"/>}<h1>{loadError||t("正在准备积木模型…")}</h1>{loadError&&<Link className="btn primary" href={localizedHref("/", locale)}>{t("返回模型首页")}</Link>}</main>;
   return <GuideSession key={loaded.plan.spec.slug} plan={loaded.plan}/>;
@@ -123,7 +123,7 @@ function GuideSession({plan}:{plan:Plan}) {
   if(previousNav.phase!==phase||previousNav.step!==step){
     setPreviousNav(nav);setHl(null);setHover3d(null);setMoved(false);setPreview(false);setPaused(false);
   }
-  useEffect(()=>{document.title=phase==='steps'?t("第 {0} / {1} 步，{2} | {3}", step+1, total, name, BRAND.name):`${name} | ${BRAND.name}`;},[phase,step,total,name,t]);
+  useEffect(()=>{document.title=phase==='steps'?t("第 {0} / {1} 步，{2} | {3}", step+1, total, name, t(BRAND.name)):`${name} | ${t(BRAND.name)}`;},[phase,step,total,name,t]);
 
   const next=useCallback(()=>{
     if(phase==='steps'){if(step===total-1)playDone();else playStep();}

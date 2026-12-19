@@ -13,6 +13,7 @@ export type Locale = keyof typeof languages;
 export type Translate = (source: string, ...values: (string | number | undefined)[]) => string;
 
 const defaultLocale = 'zh-CN';
+// Preserve the language preference stored by earlier versions.
 const preference = 'lego-3d-language';
 
 function toLocale(value: unknown): Locale | undefined {
@@ -37,7 +38,7 @@ function translator(locale: Locale): Translate {
 }
 
 export function localizedHref(href: string, locale: Locale) {
-  const url = new URL(href, 'https://lego-3d.local');
+  const url = new URL(href, 'https://lbricks.local');
   url.searchParams.set('lang', locale);
   return url.pathname + url.search + url.hash;
 }

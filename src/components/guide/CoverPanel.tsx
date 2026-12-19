@@ -22,7 +22,7 @@ export default function CoverPanel({ plan, via, resume, onStart, onResume, onRev
   const previewOnly=source?.guideMode==='preview-only';
   const resumable = !previewOnly && resume && (resume.phase !== 'cover' || resume.step > 0) && resume.phase !== 'done';
   return <div className="pane cover" data-via={via}><div className="pane-scroll">
-    <header className="pane-head"><p className="eyebrow">{source ? t("LEGO 套装 · 拼搭指南") : t("{0} 原创 · 拼搭指南", BRAND.name)}</p><h1 className="product-name">{t(modelName(plan.spec.slug, plan.spec.name))}</h1><p className="product-variant">{t("转动模型，看清零件，让每一步都有方向。")}</p></header>
+    <header className="pane-head"><p className="eyebrow">{source ? t("LEGO 套装 · 拼搭指南") : t("{0} 原创 · 拼搭指南", t(BRAND.name))}</p><h1 className="product-name">{t(modelName(plan.spec.slug, plan.spec.name))}</h1><p className="product-variant">{t("转动模型，看清零件，让每一步都有方向。")}</p></header>
     <dl className="stats product-guide-stats"><div><dt>{t("套装编号")}</dt><dd>{source ? plan.spec.slug?.split('-')[0] : t("原创设计")}</dd></div><div><dt>{source ? t("发行年份") : t("模型类型")}</dt><dd>{source?.year ?? t("原创积木")}</dd></div><div><dt>{previewOnly?t("模型零件数"):t("教程零件数")}</dt><dd>{count.toLocaleString(locale)}<span> {t("块")}</span></dd></div><div><dt>{previewOnly?t("查看方式"):t("拼搭步骤")}</dt><dd>{previewOnly?t("成品预览"):<>{plan.steps.length}<span> {t("步")}</span></>}</dd></div></dl>
     <section className="guide-preparation"><h2 className="section-title">{t("开始之前")}</h2><p>{t("准备一张平整的桌面，对照零件清单核对种类和数量。跟着步骤慢慢拼，随时可以旋转模型或重播。")}</p></section>
     {!previewOnly&&<button type="button" className="guide-review-button" onClick={onReview}><IGrid className="od-icon"/><span>{t("查看全部 {0} 步", plan.steps.length)}</span><IArrowRight className="od-icon"/></button>}

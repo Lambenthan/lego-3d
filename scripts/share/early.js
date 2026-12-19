@@ -191,7 +191,7 @@
         header{background:#f3cc32}b{font-weight:850;font-size:21px}a{color:inherit;font-weight:600}
         footer{border-top:1px solid #e0e4e8}span{color:#56616d}
         canvas{width:100%;height:100%;min-height:0;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
-      </style><section lang="${locale}" aria-label="${title}"><header><b>LEGO 3D</b><strong></strong><a href="./?lang=${locale}#models">${back}</a></header><div></div><footer>${controls}<span role="status">${loading}</span></footer></section>`;
+      </style><section lang="${locale}" aria-label="${title}"><header><b>LBricks</b><strong></strong><a href="./?lang=${locale}#models">${back}</a></header><div></div><footer>${controls}<span role="status">${loading}</span></footer></section>`;
       root.querySelector('strong').textContent='LEGO '+id.split('-')[0]+' · '+complete;
       root.querySelector('div').replaceWith(canvas);
       viewport(state,canvas,state.gl,program);

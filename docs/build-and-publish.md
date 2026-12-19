@@ -1,4 +1,4 @@
-# 构建与发布 LEGO 3D
+# 构建与发布LBricks
 
 ## 从源码构建
 
@@ -14,12 +14,12 @@ npm start
 
 ## 生成静态网站
 
-完整模式需要同一版本的模型库。将 [models-v1 Release](https://github.com/Lambenthan/lego-3d/releases/tag/models-v1) 附件 `library.brk` 放到 `release/`，与 `web.brk`、`starter.brk` 并列。仓库根目录的 `library.sha256` 固定了该版本模型包的校验值。模型包通过 Release 分发。
+完整模式需要同一版本的模型库。将 [models-v1 Release](https://github.com/Lambenthan/lbricks/releases/tag/models-v1) 附件 `library.brk` 放到 `release/`，与 `web.brk`、`starter.brk` 并列。仓库根目录的 `library.sha256` 固定了该版本模型包的校验值。模型包通过 Release 分发。
 
-为 `/lego-3d/` 项目站点构建完整站点并校验。
+为 `/lbricks/` 项目站点构建完整站点并校验。
 
 ```sh
-NEXT_PUBLIC_BASE_PATH=/lego-3d npm run pages
+NEXT_PUBLIC_BASE_PATH=/lbricks npm run pages
 node scripts/share/verify-pages.mjs
 ```
 
@@ -29,7 +29,7 @@ node scripts/share/verify-pages.mjs
 
 1. 仓库根目录须包含 `package.json` 和 [Pages 工作流](../.github/workflows/pages.yml)。在仓库 **Settings → Pages** 中选择 **GitHub Actions**。
 2. 发布完整站时，在该仓库创建标签为 `models-v1` 的 Release，将与 `library.sha256` 对应的 `library.brk` 上传为 Release 附件。
-3. 打开 **Actions → LEGO 3D Pages → Run workflow**。完整模式勾选模型库，轻量模式取消勾选。此工作流由手动触发，按 Pages 地址构建并部署，完整模式会先校验模型包。
+3. 打开 **Actions → LBricks Pages → Run workflow**。完整模式勾选模型库，轻量模式取消勾选。此工作流由手动触发，按 Pages 地址构建并部署，完整模式会先校验模型包。
 4. 用部署任务返回的链接访问站点。[GitHub Pages 用量限制](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits) · [Release 附件说明](https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases)
 
 ## 运行时与数据

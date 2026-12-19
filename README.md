@@ -1,18 +1,18 @@
-# LEGO 3D
+# LBricks
 
 **简体中文** · [English](README.en.md) · [日本語](README.ja.md)
 
-**一本可以转动的乐高拼搭说明书。**
+**一本可以转动的积木拼搭说明书。**
 
-用套装编号找到模型，按清单备齐零件，再从任意角度看清这一步要装哪几块、装到哪里。支持彩色和线稿，用到一半也可以关掉页面，下次从原来的步骤接着拼。
+用 LEGO® 套装编号找到模型，按清单备齐零件，再从任意角度看清这一步要装哪几块、装到哪里。支持彩色和线稿，用到一半也可以关掉页面，下次从原来的步骤接着拼。
 
-**[打开在线拼搭](https://lambenthan.github.io/lego-3d/?lang=zh-CN)** · [试拼欢乐植物 10349](https://lambenthan.github.io/lego-3d/?model=10349-1&lang=zh-CN) · [操作演示](docs/media/walkthrough.mp4?raw=1)
+**[打开在线拼搭](https://lambenthan.github.io/lbricks/?lang=zh-CN)** · [试拼欢乐植物 10349](https://lambenthan.github.io/lbricks/?model=10349-1&lang=zh-CN) · [操作演示](docs/media/walkthrough.mp4?raw=1)
 
-[![由 LEGO 3D 实时渲染的树屋 21318，可见枝叶、树上的小屋与楼梯](docs/media/tree-house.webp)](https://lambenthan.github.io/lego-3d/?model=21318-1&lang=zh-CN)
+[![由LBricks实时渲染的树屋 21318，可见枝叶、树上的小屋与楼梯](docs/media/tree-house.webp)](https://lambenthan.github.io/lbricks/?model=21318-1&lang=zh-CN)
 
 *树屋 21318 · 2,952 块教程零件 · 1,397 步。点击封面打开拼搭指南。*
 
-完整目录收录 **1,451 个套号、1,819 个社区模型**。其中 1,364 个模型有分步指南，455 个可查看成品和零件。另有一套 [原创林间小屋](https://lambenthan.github.io/lego-3d/?model=little-cabin&lang=zh-CN)，47 块积木、12 步，适合第一次试用。
+完整目录收录 **1,451 个套号、1,819 个社区模型**。其中 1,364 个模型有分步指南，455 个可查看成品和零件。另有一套 [原创林间小屋](https://lambenthan.github.io/lbricks/?model=little-cabin&lang=zh-CN)，47 块积木、12 步，适合第一次试用。
 
 ## 第一次打开怎么用
 
@@ -20,7 +20,7 @@
 
 ### 1. 找到你的套装
 
-在 [套装目录](https://lambenthan.github.io/lego-3d/?lang=zh-CN#models) 右上角输入套号 `10349` 或名称「欢乐植物」，回车后点 **查看拼搭指南**。还没选定套装时，可以用主题、发行年份和零件数缩小范围。卡片会显示教程步数，或者标为「成品预览」。
+在 [套装目录](https://lambenthan.github.io/lbricks/?lang=zh-CN#models) 右上角输入套号 `10349` 或名称「欢乐植物」，回车后点 **查看拼搭指南**。还没选定套装时，可以用主题、发行年份和零件数缩小范围。卡片会显示教程步数，或者标为「成品预览」。
 
 ![套装目录实拍，左侧是主题、年份和零件数筛选，右侧卡片显示套号、零件数和教程步数](docs/media/catalog.jpg)
 
@@ -56,12 +56,12 @@
 用 Node.js 22.22 或更新版本运行。仓库包含预构建的轻量包，无需安装 npm 依赖。
 
 ```sh
-git clone https://github.com/Lambenthan/lego-3d.git
-cd lego-3d
+git clone https://github.com/Lambenthan/lbricks.git
+cd lbricks
 node start.mjs
 ```
 
-打开 [127.0.0.1:4174](http://127.0.0.1:4174/)。轻量版内含树屋、欢乐植物等 5 款套装和原创小屋，可在目录点 **只看已安装**。要使用完整模型库，下载 [models-v1 的 library.brk](https://github.com/Lambenthan/lego-3d/releases/download/models-v1/library.brk)，放入仓库的 `release/`，然后重启。
+打开 [127.0.0.1:4174](http://127.0.0.1:4174/)。轻量版内含树屋、欢乐植物等 5 款套装和原创小屋，可在目录点 **只看已安装**。要使用完整模型库，下载 [models-v1 的 library.brk](https://github.com/Lambenthan/lbricks/releases/download/models-v1/library.brk)，放入仓库的 `release/`，然后重启。
 
 ## 开发与部署
 
@@ -71,4 +71,4 @@ node start.mjs
 
 这是基于 Bygga 和 LDraw 社区数据的独立学习项目，与 LEGO 集团无隶属关系。拼搭步骤来自社区，未经实体装配认证。应用代码采用 [MIT 许可](LICENSE)，CAD 模型和零件各自适用其来源许可，衍生的连接、运动及装配视角数据采用 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)。
 
-展示图和录屏采自本项目。封面与教程所用模型分别见 [LDraw 树屋 21318](https://library.ldraw.org/omr/sets/1286) 和 [LDraw 欢乐植物 10349](https://library.ldraw.org/omr/sets/4513)。本项目使用的模型版本、作者及零件署名见 [模型与零件清单](https://lambenthan.github.io/lego-3d/ldraw/ATTRIBUTION.html) 和 [NOTICE](NOTICE)。
+展示图和录屏采自本项目。封面与教程所用模型分别见 [LDraw 树屋 21318](https://library.ldraw.org/omr/sets/1286) 和 [LDraw 欢乐植物 10349](https://library.ldraw.org/omr/sets/4513)。本项目使用的模型版本、作者及零件署名见 [模型与零件清单](https://lambenthan.github.io/lbricks/ldraw/ATTRIBUTION.html) 和 [NOTICE](NOTICE)。

@@ -43,7 +43,7 @@ export default function LineReview() {
         <h2 style={{fontSize:18}}>{key === "before" ? "修改前" : "修改后"}</h2>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img id={key} src={images[key]} alt={key === "before" ? "原线稿，重描边与灰影" : "精细线稿，克制的结构线与干净背景"} style={{width:"100%",background:"white",border:"1px solid #e7ebee"}} />
-        <figcaption><a download={`lego-3d-line-${key}.png`} href={images[key]}>下载{key === "before" ? "修改前" : "修改后"} PNG</a></figcaption>
+        <figcaption><a download={`lbricks-line-${key}.png`} href={images[key]}>下载{key === "before" ? "修改前" : "修改后"} PNG</a></figcaption>
       </figure>)}
     </div>}
   </main>;

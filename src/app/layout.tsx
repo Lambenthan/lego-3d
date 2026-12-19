@@ -21,7 +21,7 @@ const display = localFont({ src: "../lib/og/display-800-ui.woff", weight: "600 8
 export const metadata: Metadata = {
   icons: { icon: asset('/icon-192.png') },
   title: BRAND.title,
-  applicationName: BRAND.name,
+  applicationName: BRAND.latin,
   description: "发现喜欢的积木模型，旋转查看零件，跟随分步动画完成拼搭。支持彩色与线稿模式、零件检索和进度保存。",
   robots: { index: false, follow: false },
 };
