@@ -6,20 +6,20 @@
 
 用 LEGO® 套装编号找到模型，按清单备齐零件，再从任意角度看清这一步要装哪几块、装到哪里。支持彩色和线稿，用到一半也可以关掉页面，下次从原来的步骤接着拼。
 
-**[打开在线拼搭](https://lambenthan.github.io/lbricks/?lang=zh-CN)** · [试拼树屋 21318](https://lambenthan.github.io/lbricks/?model=21318-1&lang=zh-CN) · [欢乐植物操作演示（英文）](docs/media/walkthrough.mp4?raw=1)
+**[打开在线拼搭](https://fishball0703.github.io/lbricks/?lang=zh-CN)** · [试拼树屋 21318](https://fishball0703.github.io/lbricks/?model=21318-1&lang=zh-CN) · [欢乐植物操作演示（英文）](docs/media/walkthrough.mp4?raw=1)
 
 ## 大型模型
 
-[![树屋的枝叶、小屋与楼梯](docs/media/tree-house.webp)](https://lambenthan.github.io/lbricks/?model=21318-1&lang=zh-CN)
+[![树屋的枝叶、小屋与楼梯](docs/media/tree-house.webp)](https://fishball0703.github.io/lbricks/?model=21318-1&lang=zh-CN)
 
-**[树屋 21318](https://lambenthan.github.io/lbricks/?model=21318-1&lang=zh-CN)** · 2,952 块教程零件 · 1,397 步
+**[树屋 21318](https://fishball0703.github.io/lbricks/?model=21318-1&lang=zh-CN)** · 2,952 块教程零件 · 1,397 步
 
-| [泰坦尼克号 10294](https://lambenthan.github.io/lbricks/?model=10294-1&lang=zh-CN) | [罗马斗兽场 10276](https://lambenthan.github.io/lbricks/?model=10276-1&lang=zh-CN) |
+| [泰坦尼克号 10294](https://fishball0703.github.io/lbricks/?model=10294-1&lang=zh-CN) | [罗马斗兽场 10276](https://fishball0703.github.io/lbricks/?model=10276-1&lang=zh-CN) |
 | --- | --- |
-| [![泰坦尼克号的船体、甲板和四座烟囱](docs/media/titanic.webp)](https://lambenthan.github.io/lbricks/?model=10294-1&lang=zh-CN) | [![罗马斗兽场的拱门和环形看台](docs/media/colosseum.webp)](https://lambenthan.github.io/lbricks/?model=10276-1&lang=zh-CN) |
+| [![泰坦尼克号的船体、甲板和四座烟囱](docs/media/titanic.webp)](https://fishball0703.github.io/lbricks/?model=10294-1&lang=zh-CN) | [![罗马斗兽场的拱门和环形看台](docs/media/colosseum.webp)](https://fishball0703.github.io/lbricks/?model=10276-1&lang=zh-CN) |
 | 9,114 块教程零件 · 2,583 步 | 9,060 块教程零件 · 3,631 步 |
 
-完整目录收录 **1,451 个套号、1,819 个社区模型**。其中 1,364 个模型有分步指南，455 个可查看成品和零件。另有一套 [原创林间小屋](https://lambenthan.github.io/lbricks/?model=little-cabin&lang=zh-CN)，47 块积木、12 步，适合第一次试用。
+完整目录收录 **1,451 个套号、1,819 个社区模型**。其中 1,364 个模型有分步指南，455 个可查看成品和零件。另有一套 [原创林间小屋](https://fishball0703.github.io/lbricks/?model=little-cabin&lang=zh-CN)，47 块积木、12 步，适合第一次试用。
 
 ## 第一次打开怎么用
 
@@ -27,7 +27,7 @@ LBricks 默认使用英语。目录和拼搭工作台的页眉都可以切换 **
 
 ### 1. 找到你的套装
 
-在 [套装目录](https://lambenthan.github.io/lbricks/?lang=zh-CN#models) 右上角输入套号 `21318` 或名称「树屋」，回车后点 **查看拼搭指南**。还没选定套装时，可以用主题、发行年份和零件数缩小范围。卡片会显示教程步数，或者标为「成品预览」。
+在 [套装目录](https://fishball0703.github.io/lbricks/?lang=zh-CN#models) 右上角输入套号 `21318` 或名称「树屋」，回车后点 **查看拼搭指南**。还没选定套装时，可以用主题、发行年份和零件数缩小范围。卡片会显示教程步数，或者标为「成品预览」。
 
 ![LBricks 首页展示泰坦尼克号模型，右上角可以搜索套装](docs/media/catalog.jpg)
 
@@ -60,15 +60,15 @@ LBricks 默认使用英语。目录和拼搭工作台的页眉都可以切换 **
 
 ## 在本地运行
 
-用 Node.js 22.22 或更新版本运行。仓库和 [轻量启动包](https://github.com/Lambenthan/lbricks/releases/download/models-v1/LBricks-Start.zip) 都包含预构建版本，无需安装 npm 依赖。
+用 Node.js 22.22 或更新版本运行。仓库和 [轻量启动包](https://github.com/fishball0703/lbricks/releases/download/models-v1/LBricks-Start.zip) 都包含预构建版本，无需安装 npm 依赖。
 
 ```sh
-git clone https://github.com/Lambenthan/lbricks.git
+git clone https://github.com/fishball0703/lbricks.git
 cd lbricks
 node start.mjs
 ```
 
-打开 [127.0.0.1:4174](http://127.0.0.1:4174/)。轻量版内含树屋、欢乐植物等 5 款套装和原创小屋，可在目录点 **只看已安装**。要使用完整模型库，下载 [models-v1 的 library.brk](https://github.com/Lambenthan/lbricks/releases/download/models-v1/library.brk)，放入仓库的 `release/`，然后重启。
+打开 [127.0.0.1:4174](http://127.0.0.1:4174/)。轻量版内含树屋、欢乐植物等 5 款套装和原创小屋，可在目录点 **只看已安装**。要使用完整模型库，下载 [models-v1 的 library.brk](https://github.com/fishball0703/lbricks/releases/download/models-v1/library.brk)，放入仓库的 `release/`，然后重启。
 
 ## 开发与部署
 
@@ -78,4 +78,4 @@ node start.mjs
 
 这是基于 Bygga 和 LDraw 社区数据的独立学习项目。应用代码采用 [MIT 许可](LICENSE)，模型和零件遵循各自的来源许可，衍生的装配数据采用 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)。
 
-感谢 Bygga 开发者和 LDraw 社区的模型作者、零件维护者。[完整署名与许可](https://lambenthan.github.io/lbricks/ldraw/ATTRIBUTION.html) · [NOTICE](NOTICE)
+感谢 Bygga 开发者和 LDraw 社区的模型作者、零件维护者。[完整署名与许可](https://fishball0703.github.io/lbricks/ldraw/ATTRIBUTION.html) · [NOTICE](NOTICE)

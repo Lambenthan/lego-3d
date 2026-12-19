@@ -6,20 +6,20 @@
 
 LEGO® セット番号でモデルを探し、一覧でパーツをそろえ、取り付け位置を好きな角度から確認できます。カラーと線画を切り替え、アニメーション付きの手順は再生し直せます。途中でページを閉じても、次回は続きから再開できます。
 
-**[LBricks を開く](https://lambenthan.github.io/lbricks/?lang=ja)** · [ツリーハウス 21318 を試す](https://lambenthan.github.io/lbricks/?model=21318-1&lang=ja) · [ハッピープランツの操作動画（英語）](docs/media/walkthrough.mp4?raw=1)
+**[LBricks を開く](https://fishball0703.github.io/lbricks/?lang=ja)** · [ツリーハウス 21318 を試す](https://fishball0703.github.io/lbricks/?model=21318-1&lang=ja) · [ハッピープランツの操作動画（英語）](docs/media/walkthrough.mp4?raw=1)
 
 ## 大型モデル
 
-[![ツリーハウスの枝葉、小屋、階段](docs/media/tree-house.webp)](https://lambenthan.github.io/lbricks/?model=21318-1&lang=ja)
+[![ツリーハウスの枝葉、小屋、階段](docs/media/tree-house.webp)](https://fishball0703.github.io/lbricks/?model=21318-1&lang=ja)
 
-**[ツリーハウス 21318](https://lambenthan.github.io/lbricks/?model=21318-1&lang=ja)** · ガイドのパーツ 2,952 個 · 全 1,397 ステップ
+**[ツリーハウス 21318](https://fishball0703.github.io/lbricks/?model=21318-1&lang=ja)** · ガイドのパーツ 2,952 個 · 全 1,397 ステップ
 
-| [タイタニック号 10294](https://lambenthan.github.io/lbricks/?model=10294-1&lang=ja) | [コロッセオ 10276](https://lambenthan.github.io/lbricks/?model=10276-1&lang=ja) |
+| [タイタニック号 10294](https://fishball0703.github.io/lbricks/?model=10294-1&lang=ja) | [コロッセオ 10276](https://fishball0703.github.io/lbricks/?model=10276-1&lang=ja) |
 | --- | --- |
-| [![タイタニック号の船体、デッキ、4 本の煙突](docs/media/titanic.webp)](https://lambenthan.github.io/lbricks/?model=10294-1&lang=ja) | [![コロッセオのアーチと段状の観客席](docs/media/colosseum.webp)](https://lambenthan.github.io/lbricks/?model=10276-1&lang=ja) |
+| [![タイタニック号の船体、デッキ、4 本の煙突](docs/media/titanic.webp)](https://fishball0703.github.io/lbricks/?model=10294-1&lang=ja) | [![コロッセオのアーチと段状の観客席](docs/media/colosseum.webp)](https://fishball0703.github.io/lbricks/?model=10276-1&lang=ja) |
 | ガイドのパーツ 9,114 個 · 全 2,583 ステップ | ガイドのパーツ 9,060 個 · 全 3,631 ステップ |
 
-完全版には **1,451 のセット番号と 1,819 のコミュニティモデル**が収録されています。うち 1,364 モデルは組み立て手順付きで、455 モデルは完成形とパーツ一覧を確認できます。初めて試すなら、47 個のブロックを 12 ステップで組み立てるオリジナルの [森の小屋](https://lambenthan.github.io/lbricks/?model=little-cabin&lang=ja) が手頃です。
+完全版には **1,451 のセット番号と 1,819 のコミュニティモデル**が収録されています。うち 1,364 モデルは組み立て手順付きで、455 モデルは完成形とパーツ一覧を確認できます。初めて試すなら、47 個のブロックを 12 ステップで組み立てるオリジナルの [森の小屋](https://fishball0703.github.io/lbricks/?model=little-cabin&lang=ja) が手頃です。
 
 ## 使い方
 
@@ -27,7 +27,7 @@ LEGO® セット番号でモデルを探し、一覧でパーツをそろえ、�
 
 ### 1. セットを探す
 
-[セットカタログ](https://lambenthan.github.io/lbricks/?lang=ja#models) の検索欄に `21318` または **ツリーハウス** と入力します。Enter キーを押し、**組み立てガイドを開く** を選びます。テーマ、発売年、パーツ数でも絞り込めます。カードには手順数、または完成モデルを閲覧できることが表示されます。
+[セットカタログ](https://fishball0703.github.io/lbricks/?lang=ja#models) の検索欄に `21318` または **ツリーハウス** と入力します。Enter キーを押し、**組み立てガイドを開く** を選びます。テーマ、発売年、パーツ数でも絞り込めます。カードには手順数、または完成モデルを閲覧できることが表示されます。
 
 ![LBricks のホーム画面。タイタニック号のモデルとセット検索欄が見える](docs/media/catalog.ja.jpg)
 
@@ -60,15 +60,15 @@ LEGO® セット番号でモデルを探し、一覧でパーツをそろえ、�
 
 ## ローカルで実行する
 
-Node.js 22.22 以降を使います。リポジトリと [スターター ZIP](https://github.com/Lambenthan/lbricks/releases/download/models-v1/LBricks-Start.zip) にはビルド済みのアプリが含まれ、npm の依存関係をインストールせずに起動できます。
+Node.js 22.22 以降を使います。リポジトリと [スターター ZIP](https://github.com/fishball0703/lbricks/releases/download/models-v1/LBricks-Start.zip) にはビルド済みのアプリが含まれ、npm の依存関係をインストールせずに起動できます。
 
 ```sh
-git clone https://github.com/Lambenthan/lbricks.git
+git clone https://github.com/fishball0703/lbricks.git
 cd lbricks
 node start.mjs
 ```
 
-[127.0.0.1:4174](http://127.0.0.1:4174/?lang=ja) を開きます。スターター版にはツリーハウスやハッピープランツなど 5 セットと、オリジナルの森の小屋があります。カタログの **インストール済みのみ** を選ぶと確認できます。全モデルを使うには [models-v1 の library.brk](https://github.com/Lambenthan/lbricks/releases/download/models-v1/library.brk) をダウンロードして `release/` に置き、サーバーを再起動します。
+[127.0.0.1:4174](http://127.0.0.1:4174/?lang=ja) を開きます。スターター版にはツリーハウスやハッピープランツなど 5 セットと、オリジナルの森の小屋があります。カタログの **インストール済みのみ** を選ぶと確認できます。全モデルを使うには [models-v1 の library.brk](https://github.com/fishball0703/lbricks/releases/download/models-v1/library.brk) をダウンロードして `release/` に置き、サーバーを再起動します。
 
 ## ビルドと公開
 
@@ -78,4 +78,4 @@ node start.mjs
 
 LBricks は Bygga と LDraw のコミュニティデータを基にした独立の学習プロジェクトです。アプリコードには [MIT ライセンス](LICENSE)、モデルとパーツには原典のライセンス、組み立て用の派生データには [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) が適用されます。
 
-Bygga の開発者と、LDraw コミュニティのモデル作者、パーツのメンテナーに感謝します。[クレジットとライセンスの詳細](https://lambenthan.github.io/lbricks/ldraw/ATTRIBUTION.html) · [NOTICE](NOTICE)
+Bygga の開発者と、LDraw コミュニティのモデル作者、パーツのメンテナーに感謝します。[クレジットとライセンスの詳細](https://fishball0703.github.io/lbricks/ldraw/ATTRIBUTION.html) · [NOTICE](NOTICE)

@@ -14,7 +14,7 @@ npm start
 
 ## 生成静态网站
 
-完整模式需要同一版本的模型库。将 [models-v1 Release](https://github.com/Lambenthan/lbricks/releases/tag/models-v1) 附件 `library.brk` 放到 `release/`，与 `web.brk`、`starter.brk` 并列。仓库根目录的 `library.sha256` 固定了该版本模型包的校验值。模型包通过 Release 分发。
+完整模式需要同一版本的模型库。将 [models-v1 Release](https://github.com/fishball0703/lbricks/releases/tag/models-v1) 附件 `library.brk` 放到 `release/`，与 `web.brk`、`starter.brk` 并列。仓库根目录的 `library.sha256` 固定了该版本模型包的校验值。模型包通过 Release 分发。
 
 为 `/lbricks/` 项目站点构建完整站点并校验。
 

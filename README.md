@@ -6,20 +6,20 @@
 
 Find a LEGO® set by number, gather the pieces on the parts list, and see where each piece fits from any angle. Switch between color and line art, replay supported steps, and resume where you left off.
 
-**[Open LBricks](https://lambenthan.github.io/lbricks/)** · [Try Tree House 21318](https://lambenthan.github.io/lbricks/?model=21318-1&lang=en) · [Happy Plants walkthrough](docs/media/walkthrough.mp4?raw=1)
+**[Open LBricks](https://fishball0703.github.io/lbricks/)** · [Try Tree House 21318](https://fishball0703.github.io/lbricks/?model=21318-1&lang=en) · [Happy Plants walkthrough](docs/media/walkthrough.mp4?raw=1)
 
 ## Featured models
 
-[![The Tree House, showing the canopy, cabins, and staircase](docs/media/tree-house.webp)](https://lambenthan.github.io/lbricks/?model=21318-1&lang=en)
+[![The Tree House, showing the canopy, cabins, and staircase](docs/media/tree-house.webp)](https://fishball0703.github.io/lbricks/?model=21318-1&lang=en)
 
-**[Tree House 21318](https://lambenthan.github.io/lbricks/?model=21318-1&lang=en)** · 2,952 guide pieces · 1,397 steps
+**[Tree House 21318](https://fishball0703.github.io/lbricks/?model=21318-1&lang=en)** · 2,952 guide pieces · 1,397 steps
 
-| [Titanic 10294](https://lambenthan.github.io/lbricks/?model=10294-1&lang=en) | [Colosseum 10276](https://lambenthan.github.io/lbricks/?model=10276-1&lang=en) |
+| [Titanic 10294](https://fishball0703.github.io/lbricks/?model=10294-1&lang=en) | [Colosseum 10276](https://fishball0703.github.io/lbricks/?model=10276-1&lang=en) |
 | --- | --- |
-| [![The Titanic model, showing the hull, decks, and four funnels](docs/media/titanic.webp)](https://lambenthan.github.io/lbricks/?model=10294-1&lang=en) | [![The Colosseum, showing its rows of arches and stepped seating](docs/media/colosseum.webp)](https://lambenthan.github.io/lbricks/?model=10276-1&lang=en) |
+| [![The Titanic model, showing the hull, decks, and four funnels](docs/media/titanic.webp)](https://fishball0703.github.io/lbricks/?model=10294-1&lang=en) | [![The Colosseum, showing its rows of arches and stepped seating](docs/media/colosseum.webp)](https://fishball0703.github.io/lbricks/?model=10276-1&lang=en) |
 | 9,114 guide pieces · 2,583 steps | 9,060 guide pieces · 3,631 steps |
 
-The full catalog covers **1,451 set numbers and 1,819 community models**. Of those models, 1,364 have step-by-step guides and 455 offer a finished model and parts list. The original [Woodland Cabin](https://lambenthan.github.io/lbricks/?model=little-cabin&lang=en) is a good first build with 47 pieces and 12 steps.
+The full catalog covers **1,451 set numbers and 1,819 community models**. Of those models, 1,364 have step-by-step guides and 455 offer a finished model and parts list. The original [Woodland Cabin](https://fishball0703.github.io/lbricks/?model=little-cabin&lang=en) is a good first build with 47 pieces and 12 steps.
 
 ## Getting started
 
@@ -27,7 +27,7 @@ LBricks opens in English by default. Use the header on the catalog or in the bui
 
 ### 1. Find a set
 
-In the [set catalog](https://lambenthan.github.io/lbricks/?lang=en#models), enter `21318` or **Tree House** in the search box. Press Enter and select **Open building guide**. You can also browse by theme, release year, or part count. Each card shows the number of steps or indicates that a completed model is available to view.
+In the [set catalog](https://fishball0703.github.io/lbricks/?lang=en#models), enter `21318` or **Tree House** in the search box. Press Enter and select **Open building guide**. You can also browse by theme, release year, or part count. Each card shows the number of steps or indicates that a completed model is available to view.
 
 ![LBricks home showing the featured Titanic model and the set search box](docs/media/catalog.en.jpg)
 
@@ -60,15 +60,15 @@ Open the model and select **Prepare parts and start**. The 3D view lays out the 
 
 ## Run locally
 
-Use Node.js 22.22 or later. The repository and the [starter ZIP](https://github.com/Lambenthan/lbricks/releases/download/models-v1/LBricks-Start.zip) include a prebuilt edition that runs without installing npm dependencies.
+Use Node.js 22.22 or later. The repository and the [starter ZIP](https://github.com/fishball0703/lbricks/releases/download/models-v1/LBricks-Start.zip) include a prebuilt edition that runs without installing npm dependencies.
 
 ```sh
-git clone https://github.com/Lambenthan/lbricks.git
+git clone https://github.com/fishball0703/lbricks.git
 cd lbricks
 node start.mjs
 ```
 
-Open [127.0.0.1:4174](http://127.0.0.1:4174/?lang=en). The starter edition includes five sets, among them Tree House and Happy Plants, plus the original cabin. Select **Installed sets only** in the catalog to see them. For the full library, download [library.brk from models-v1](https://github.com/Lambenthan/lbricks/releases/download/models-v1/library.brk), put it in `release/`, and restart the server.
+Open [127.0.0.1:4174](http://127.0.0.1:4174/?lang=en). The starter edition includes five sets, among them Tree House and Happy Plants, plus the original cabin. Select **Installed sets only** in the catalog to see them. For the full library, download [library.brk from models-v1](https://github.com/fishball0703/lbricks/releases/download/models-v1/library.brk), put it in `release/`, and restart the server.
 
 ## Build and deployment
 
@@ -78,4 +78,4 @@ Open [127.0.0.1:4174](http://127.0.0.1:4174/?lang=en). The starter edition inclu
 
 LBricks is an independent learning project based on Bygga and LDraw community data. The app code uses the [MIT license](LICENSE). Models and parts retain their source licenses, and derived assembly data uses [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
-Thank you to the Bygga developers and the LDraw community’s model authors and part maintainers. [Full credits and licenses](https://lambenthan.github.io/lbricks/ldraw/ATTRIBUTION.html) · [NOTICE](NOTICE)
+Thank you to the Bygga developers and the LDraw community’s model authors and part maintainers. [Full credits and licenses](https://fishball0703.github.io/lbricks/ldraw/ATTRIBUTION.html) · [NOTICE](NOTICE)
