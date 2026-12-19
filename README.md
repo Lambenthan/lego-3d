@@ -8,6 +8,8 @@
 
 [![由 LEGO 3D 实时渲染的树屋 21318，可见枝叶、树上的小屋与楼梯](docs/media/tree-house.webp)](https://lambenthan.github.io/lego-3d/?model=21318-1)
 
+*树屋 21318 · 2,952 块教程零件 · 1,397 步。点击封面打开拼搭指南。*
+
 完整目录收录 **1,451 个套号、1,819 个社区模型**。其中 1,364 个模型有分步指南，455 个可查看成品和零件。另有一套 [原创林间小屋](https://lambenthan.github.io/lego-3d/?model=little-cabin)，47 块积木、12 步，适合第一次试用。
 
 ## 33 秒看完一次操作
