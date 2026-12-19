@@ -4,9 +4,15 @@ import { useLayoutEffect } from 'react';
 import { quickView } from '@/lib/quick';
 import dynamic from 'next/dynamic';
 import Home from './Home';
+import { useLanguage } from '@/lib/i18n';
+
+function GuideLoading() {
+  const { t } = useLanguage();
+  return <main className="model-load" role="status">{t('正在打开拼搭指南…')}</main>;
+}
 
 const GuideApp = dynamic(() => import('../guide/GuideApp'), {
-  loading: () => <main className="model-load" role="status">正在打开拼搭指南…</main>,
+  loading: GuideLoading,
 });
 
 export default function Entry() {

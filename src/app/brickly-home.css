@@ -309,3 +309,22 @@
   background: var(--accent-soft);
   border-radius: var(--radius);
 }
+
+/* Keep the language control beside the primary navigation at every width. */
+.brick-home .catalog-header {
+  grid-template-columns: auto minmax(0, 1fr) minmax(180px, 320px) auto;
+  column-gap: clamp(10px, 1.65vw, 24px);
+}
+
+@media (max-width: 1000px) {
+  .brick-home .catalog-header { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .brick-home .catalog-header-search { grid-column: 1 / -1; grid-row: 2; }
+  .brick-home .catalog-header > .language-select { grid-column: 3; grid-row: 1; }
+  .brick-home .site-nav { justify-content: flex-end; }
+}
+
+@media (max-width: 540px) {
+  .brick-home .catalog-header { grid-template-columns: 1fr auto; }
+  .brick-home .catalog-header > .language-select { grid-column: 2; }
+  .brick-home .site-nav { grid-column: 1 / -1; grid-row: 3; justify-content: flex-start; }
+}

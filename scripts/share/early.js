@@ -7,6 +7,20 @@
   const allowed = id => id && id !== 'little-cabin' && /^[\w-]+$/.test(id) &&
     (mode==='all' || mode.split(',').includes(id));
   const initial = new URL(location.href).searchParams.get('model');
+  const previewLabels = {
+    'zh-CN': ['可交互三维预览', '返回套装目录', '拖动旋转 · 滚轮或双指缩放', '正在加载精细零件与拼搭指南…', '成品预览'],
+    en: ['Interactive 3D preview', 'Back to the set catalog', 'Drag to rotate · Scroll or pinch to zoom', 'Loading detailed pieces and building guide…', 'Completed model'],
+    ja: ['操作できる 3D プレビュー', 'セットカタログに戻る', 'ドラッグで回転 · スクロールまたはピンチで拡大・縮小', '詳細なパーツとガイドを読み込んでいます…', '完成モデル'],
+  };
+  function language() {
+    const requested = new URL(location.href).searchParams.get('lang');
+    if (Object.hasOwn(previewLabels, requested)) return requested;
+    try {
+      const saved = localStorage.getItem('lego-3d-language');
+      if (Object.hasOwn(previewLabels, saved)) return saved;
+    } catch { /* Use the default when storage is unavailable. */ }
+    return 'zh-CN';
+  }
   const host = new Promise(resolve=>{
     const observer = new MutationObserver(()=>{
       const el=document.getElementById('fast-layer');
@@ -156,8 +170,10 @@
     // Start the large request without waiting for application hydration.
     const ready=Promise.race([warm.data,new Promise(resolve=>setTimeout(resolve,400))]);
     state.full=ready.then(()=>fetch(new URL('bundle/'+id+'.bin',base),{signal:controller.signal,priority:'low'})).catch(()=>undefined);
+    const locale = language();
+    const [title, back, controls, loading, complete] = previewLabels[locale];
     const canvas=document.createElement('canvas');
-    canvas.setAttribute('aria-label','拖动旋转，滚轮或双指缩放');
+    canvas.setAttribute('aria-label', controls);
     let program;
     try {
       state.gl=canvas.getContext('webgl2',{antialias:true,alpha:true});
@@ -175,8 +191,8 @@
         header{background:#f3cc32}b{font-weight:850;font-size:21px}a{color:inherit;font-weight:600}
         footer{border-top:1px solid #e0e4e8}span{color:#56616d}
         canvas{width:100%;height:100%;min-height:0;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
-      </style><section aria-label="可交互三维预览"><header><b>LEGO 3D</b><strong></strong><a href="./#models">返回套装目录</a></header><div></div><footer>拖动旋转 · 滚轮或双指缩放<span role="status">正在加载精细零件与拼搭指南…</span></footer></section>`;
-      root.querySelector('strong').textContent='LEGO '+id.split('-')[0]+' · 成品预览';
+      </style><section lang="${locale}" aria-label="${title}"><header><b>LEGO 3D</b><strong></strong><a href="./?lang=${locale}#models">${back}</a></header><div></div><footer>${controls}<span role="status">${loading}</span></footer></section>`;
+      root.querySelector('strong').textContent='LEGO '+id.split('-')[0]+' · '+complete;
       root.querySelector('div').replaceWith(canvas);
       viewport(state,canvas,state.gl,program);
       state.inert=document.getElementById('brick-app');

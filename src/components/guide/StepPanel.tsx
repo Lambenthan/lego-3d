@@ -1,5 +1,6 @@
 "use client";
 
+import { useLanguage } from '@/lib/i18n';
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import type { Plan, WarnId } from "@/lib/types";
@@ -11,7 +12,7 @@ import { TwoPeople } from "../art/Figure";
 import Thumb from "../Thumb";
 import { CABIN_TIPS } from "@/lib/brickPlan";
 import { getPref, setPref } from "@/lib/store";
-import { guideStepDetail, guideAssemblyNote } from "@/lib/guide-copy";
+import { guideStepDetail, guideAssemblyNote, guideStepTitle, guidePartName } from "@/lib/guide-copy";
 
 export function minutesLeft(plan: Plan, index: number) {
   return plan.steps.slice(index).reduce((s, x) => s + x.minutes, 0);
@@ -37,16 +38,21 @@ export default function StepPanel({
   /** Invite to turn voice on, while it is off. */
   offer?: { again: boolean; listen: boolean; onStart: () => void; onDismiss: () => void } | null;
 }) {
+  const { t, locale } = useLanguage();
   const s = plan.steps[index];
   const separate = !!s.assembly?.depth;
-  const detail = separate && s.kind !== "join" ? "先单独拼好这一组，完成后再装回主体。" : guideStepDetail(s.detail);
+  const detail = separate && s.kind !== "join" ? t("先单独拼好这一组，完成后再装回主体。") : guideStepDetail(s, t);
   const previousStep = plan.steps[index - 1];
   const continuingBottom = previousStep?.scene === s.scene && !!previousStep.assembly?.installFrom;
-  const assemblyNote = guideAssemblyNote(s.assemblyNote, !!s.assembly?.installFrom, continuingBottom);
+  const assemblyNote = guideAssemblyNote(t, locale, s.assemblyNote, !!s.assembly?.installFrom, continuingBottom);
   const audit=s.assemblyAudit;
   const review=audit?.actions.filter(a=>a.status==='review')??[];
   const childReviews=[...new Set(audit?.actions.flatMap(a=>a.childReviewSteps??[])??[])];
   const c = stepContents(plan, index);
+  const partName = (ref: string) => {
+    const part = plan.parts.find(candidate => candidate.id === ref);
+    return part ? guidePartName(part, t) : t("零件");
+  };
   const last = index === plan.steps.length - 1;
   const tip = plan.spec.slug === "little-cabin" ? CABIN_TIPS[index] : tipFor(plan, index);
   const isBig = (w: WarnId) => w === "two" || w === "tip" || w === "wall";
@@ -72,7 +78,7 @@ export default function StepPanel({
                   </>
                 )}
               </b>
-              <span>{offer.listen ? "Each step is read out loud. Say “next” 切换步骤 on." : "Each step is read out loud. Tap done 切换步骤 on."}</span>
+              <span>{offer.listen ? t("Each step is read out loud. Say “next” 切换步骤 on.") : t("Each step is read out loud. Tap done 切换步骤 on.")}</span>
             </div>
             <button className="btn voice-offer-go" onClick={offer.onStart}>
               <IMic size={17} />
@@ -87,26 +93,26 @@ export default function StepPanel({
           <header className="pane-head">
             <div className="step-meta">
               <span className="eyebrow">
-                第 {index + 1} 步 / 共 {plan.steps.length} 步
+                {t("第 {0} 步 / 共 {1} 步", index + 1, plan.steps.length)}
               </span>
-              <span className="time-pill" title="本步新增零件">
-                <IBox size={16} /> {s.kind === "join" ? "组合子装配" : `${c.parts.reduce((sum,p)=>sum+p.count,0)} 块积木`}
+              <span className="time-pill" title={t("本步新增零件")}>
+                <IBox size={16} /> {s.kind === "join" ? t("组合子装配") : t("{0} 块积木", c.parts.reduce((sum,p)=>sum+p.count,0))}
               </span>
             </div>
-            {separate && <p className="assembly-context">单独拼搭 · 组件第 {s.assembly!.index} / {s.assembly!.total} 步</p>}
-            <h2 className="step-title">{separate && s.kind !== "join" ? "拼好子组件" : s.title}</h2>
+            {separate && <p className="assembly-context">{t("单独拼搭 · 组件第 {0} / {1} 步", s.assembly!.index, s.assembly!.total)}</p>}
+            <h2 className="step-title">{separate && s.kind !== "join" ? t("拼好子组件") : guideStepTitle(plan, s, t)}</h2>
             {detail && <p className="sub">{detail}</p>}
             {assemblyNote && <p className="sub" role="note">{assemblyNote}</p>}
           </header>
 
           {audit && audit.actions.length>0 && <details className="assembly-check" key={`check-${index}`}>
-            <summary>{review.length ? `安装位置 · ${review.length} 项待校正` : audit.actions.some(a=>a.status==='verified') ? '装配路径' : '摆放基件'}{childReviews.length>0 && ` · 关联 ${childReviews.length} 步待校正`}</summary>
+            <summary>{review.length ? t("安装位置 · {0} 项待校正", review.length) : audit.actions.some(a=>a.status==='verified') ? t("装配路径") : t("摆放基件")}{childReviews.length>0 && t(" · 关联 {0} 步待校正", childReviews.length)}</summary>
             <ul>{audit.actions.map(action=><li key={action.id}>
-              <b>{action.kind==='group'?`子组件 (${action.items.length} 块)`:(()=>{const item=plan.items.find(i=>i.key===action.items[0]);return item?.kind==='part'?plan.parts.find(p=>p.id===item.ref)?.name:'零件';})()}</b>
-              <span>{action.status==='setup'?'先摆好这一组，作为后续安装的基件。':action.status==='verified'?'连接轴与装入路径检查通过。':assemblyReason(action.reason)}</span>
-              {action.receivers.length>0 && <small>连接到 {action.receivers.length} 个已定位零件</small>}
+              <b>{action.kind==='group'?t("子组件 ({0} 块)", action.items.length):(()=>{const item=plan.items.find(i=>i.key===action.items[0]);return item?.kind==='part'?partName(item.ref):t("零件");})()}</b>
+              <span>{action.status==='setup'?t("先摆好这一组，作为后续安装的基件。"):action.status==='verified'?t("连接轴与装入路径检查通过。"):assemblyReason(t, action.reason)}</span>
+              {action.receivers.length>0 && <small>{t("连接到 {0} 个已定位零件", action.receivers.length)}</small>}
             </li>)}</ul>
-            {childReviews.length>0&&<div className="assembly-review-links">{childReviews.slice(0,12).map(n=><button className="btn" key={n} onClick={()=>onInspectStep?.(n)}>检查第 {n+1} 步</button>)}{childReviews.length>12&&<span>其余 {childReviews.length-12} 步记录在组件检查中。</span>}</div>}
+            {childReviews.length>0&&<div className="assembly-review-links">{childReviews.slice(0,12).map(n=><button className="btn" key={n} onClick={()=>onInspectStep?.(n)}>{t("检查第 {0} 步", n + 1)}</button>)}{childReviews.length>12&&<span>{t("其余 {0} 步记录在组件检查中。", childReviews.length - 12)}</span>}</div>}
           </details>}
 
           {s.repeat && s.repeat > 1 && (
@@ -130,13 +136,13 @@ export default function StepPanel({
 
           {hasNeeds && (
             <>
-              <h3 className="section-title">本步需要</h3>
+              <h3 className="section-title">{t("本步需要")}</h3>
               <ul className="needs">
                 {c.parts.map(({ type, count }) => (
                   <li key={type.id} tabIndex={0} onFocus={() => onHover([type.id])} onBlur={() => onHover(null)} onMouseEnter={() => onHover([type.id])} onMouseLeave={() => onHover(null)}>
                     <Thumb id={id} plan={plan} mode={{ kind: "part", ref: type.id }} w={96} h={68} className="need-thumb" />
                     <span className="letter sm">{type.label}</span>
-                    <span className="need-name">{type.name}</span>
+                    <span className="need-name">{guidePartName(type, t)}</span>
                     <span className="need-qty">{count}&times;</span>
                   </li>
                 ))}
@@ -178,7 +184,7 @@ export default function StepPanel({
           {tip && (
             <div className="callout tip">
               <ISparkle size={18} />
-              <span>{tip}</span>
+              <span>{t(tip)}</span>
             </div>
           )}
 
@@ -190,22 +196,22 @@ export default function StepPanel({
 
           {next ? (
             <button className="upnext" onClick={onNext}>
-              <span className="upnext-label">接下来</span>
+              <span className="upnext-label">{t("接下来")}</span>
               <span className="upnext-body">
                 <Thumb id={id} plan={plan} mode={{ kind: "step", index: index + 1 }} w={150} h={110} className="upnext-thumb" />
                 <span className="upnext-text">
                   <b>{index + 2}</b>
-                  <span>{next.title}</span>
+                  <span>{guideStepTitle(plan, next, t)}</span>
                 </span>
                 <IArrowRight size={18} />
               </span>
             </button>
           ) : (
             <div className="upnext final">
-              <span className="upnext-label">最后一步</span>
+              <span className="upnext-label">{t("最后一步")}</span>
               <span className="upnext-body">
                 <span className="upnext-text">
-                  <span>完成这一步，模型就拼好了。</span>
+                  <span>{t("完成这一步，模型就拼好了。")}</span>
                 </span>
               </span>
             </div>
@@ -214,14 +220,14 @@ export default function StepPanel({
       </div>
       <div className="pane-foot">
         <KeysTip />
-        <button className="btn round" onClick={onBack} aria-label="上一步" title="上一步（左方向键）">
+        <button className="btn round" onClick={onBack} aria-label={t("上一步")} title={t("上一步（左方向键）")}>
           <IArrowLeft />
         </button>
-        <button className="btn primary big done-btn" onClick={onNext} title="下一步（右方向键或空格）">
+        <button className="btn primary big done-btn" onClick={onNext} title={t("下一步（右方向键或空格）")}>
           <span className="done-ico">
             <ICheck size={18} strokeWidth={2.8} />
           </span>
-          <span className="done-label">{review.length ? (last ? "查看成品" : "查看下一步") : last ? "拼好了，完成" : "拼好了，下一步"}</span>
+          <span className="done-label">{review.length ? (last ? t("查看成品") : t("查看下一步")) : last ? t("拼好了，完成") : t("拼好了，下一步")}</span>
           <IArrowRight />
         </button>
       </div>
@@ -234,6 +240,7 @@ export default function StepPanel({
  * with a keyboard and mouse. Closing it, or using the keys, puts it away for good.
  */
 function KeysTip() {
+  const { t } = useLanguage();
   const [show, setShow] = useState(false);
   useEffect(() => {
     if (getPref("keysTip", false) || !matchMedia("(hover: hover) and (pointer: fine) and (min-width: 901px)").matches) return;
@@ -257,18 +264,16 @@ function KeysTip() {
         <motion.div className="keys-tip" role="note" initial={{ opacity: 0, y: 8, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 4 }} transition={{ type: "spring", stiffness: 460, damping: 32 }}>
           <span>
             <kbd aria-label="Left arrow">&larr;</kbd>
-            <kbd aria-label="Right arrow">&rarr;</kbd> 切换步骤
-          </span>
+            <kbd aria-label={t("Right arrow")}>&rarr;</kbd> {t("切换步骤")} </span>
           <span>
-            <kbd>R</kbd> 重播动画
-          </span>
+            <kbd>R</kbd> {t("重播动画")} </span>
           <button
             className="keys-tip-x"
             onClick={() => {
               setPref("keysTip", true);
               setShow(false);
             }}
-            aria-label="隐藏快捷键提示"
+            aria-label={t("隐藏快捷键提示")}
           >
             <IClose size={14} />
           </button>
@@ -278,17 +283,17 @@ function KeysTip() {
   );
 }
 
-function assemblyReason(reason?:string){
+function assemblyReason(t: import("@/lib/i18n").Translate, reason?:string){
   const reasons:Record<string,string>={
-    'missing-connector-data':'连接数据待补充，当前显示安装位置。',
-    'no-mating-axis':'连接面待核对，当前显示安装位置。',
-    'no-compatible-entry':'装入方向待校正，当前显示安装位置。',
-    'swept-surface-blocked':'直线路径受到已有结构阻挡，需要调整装配顺序或路径。',
-    'receiver-cavity-blocked':'连接孔内有遮挡，需要核对接收零件。',
-    'source-pose-change':'组件姿态变化需要单独编排。',
-    'mixed-connection':'多连接面需要单独编排装入路径。',
-    'geometry-budget':'复杂零件需要进一步检查。',
-    'sweep-budget':'复杂路径需要进一步检查。',
+    'missing-connector-data':t("连接数据待补充，当前显示安装位置。"),
+    'no-mating-axis':t("连接面待核对，当前显示安装位置。"),
+    'no-compatible-entry':t("装入方向待校正，当前显示安装位置。"),
+    'swept-surface-blocked':t("直线路径受到已有结构阻挡，需要调整装配顺序或路径。"),
+    'receiver-cavity-blocked':t("连接孔内有遮挡，需要核对接收零件。"),
+    'source-pose-change':t("组件姿态变化需要单独编排。"),
+    'mixed-connection':t("多连接面需要单独编排装入路径。"),
+    'geometry-budget':t("复杂零件需要进一步检查。"),
+    'sweep-budget':t("复杂路径需要进一步检查。"),
   };
-  return reasons[reason??'']??'装入路径待校正，当前显示安装位置。';
+  return reasons[reason??'']??t("装入路径待校正，当前显示安装位置。");
 }

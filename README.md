@@ -1,28 +1,26 @@
 # LEGO 3D
 
+**简体中文** · [English](README.en.md) · [日本語](README.ja.md)
+
 **一本可以转动的乐高拼搭说明书。**
 
 用套装编号找到模型，按清单备齐零件，再从任意角度看清这一步要装哪几块、装到哪里。支持彩色和线稿，用到一半也可以关掉页面，下次从原来的步骤接着拼。
 
-**[打开在线拼搭](https://lambenthan.github.io/lego-3d/)** · [跟着示例拼 10349](https://lambenthan.github.io/lego-3d/?model=10349-1) · [看 33 秒操作演示](docs/media/walkthrough.mp4?raw=1)
+**[打开在线拼搭](https://lambenthan.github.io/lego-3d/?lang=zh-CN)** · [试拼欢乐植物 10349](https://lambenthan.github.io/lego-3d/?model=10349-1&lang=zh-CN) · [操作演示](docs/media/walkthrough.mp4?raw=1)
 
-[![由 LEGO 3D 实时渲染的树屋 21318，可见枝叶、树上的小屋与楼梯](docs/media/tree-house.webp)](https://lambenthan.github.io/lego-3d/?model=21318-1)
+[![由 LEGO 3D 实时渲染的树屋 21318，可见枝叶、树上的小屋与楼梯](docs/media/tree-house.webp)](https://lambenthan.github.io/lego-3d/?model=21318-1&lang=zh-CN)
 
 *树屋 21318 · 2,952 块教程零件 · 1,397 步。点击封面打开拼搭指南。*
 
-完整目录收录 **1,451 个套号、1,819 个社区模型**。其中 1,364 个模型有分步指南，455 个可查看成品和零件。另有一套 [原创林间小屋](https://lambenthan.github.io/lego-3d/?model=little-cabin)，47 块积木、12 步，适合第一次试用。
-
-## 33 秒看完一次操作
-
-这段实录用「欢乐植物 10349」走一遍从首页找套装、核对零件、跳到指定步骤，再切换线稿和成品对照的过程。
-
-[![操作动图，在第 73 步慢速重播，切到线稿，再查看两盆欢乐植物的完整成品](docs/media/preview.gif)](docs/media/walkthrough.mp4?raw=1)
+完整目录收录 **1,451 个套号、1,819 个社区模型**。其中 1,364 个模型有分步指南，455 个可查看成品和零件。另有一套 [原创林间小屋](https://lambenthan.github.io/lego-3d/?model=little-cabin&lang=zh-CN)，47 块积木、12 步，适合第一次试用。
 
 ## 第一次打开怎么用
 
+目录和拼搭工作台的页眉都可以切换 **简体中文、English、日本語**。浏览器会记住界面语言，切换时可以继续当前的拼搭步骤。社区套装名和零件名可能沿用 LDraw 的原文。
+
 ### 1. 找到你的套装
 
-在 [套装目录](https://lambenthan.github.io/lego-3d/#models) 右上角输入套号 `10349` 或名称「欢乐植物」，回车后点 **查看拼搭指南**。还没选定套装时，可以用主题、发行年份和零件数缩小范围。卡片会显示教程步数，或者标为「成品预览」。
+在 [套装目录](https://lambenthan.github.io/lego-3d/?lang=zh-CN#models) 右上角输入套号 `10349` 或名称「欢乐植物」，回车后点 **查看拼搭指南**。还没选定套装时，可以用主题、发行年份和零件数缩小范围。卡片会显示教程步数，或者标为「成品预览」。
 
 ![套装目录实拍，左侧是主题、年份和零件数筛选，右侧卡片显示套号、零件数和教程步数](docs/media/catalog.jpg)
 
@@ -55,17 +53,19 @@
 
 ## 在本地运行
 
-下载并解压 [LEGO-3D-Start.zip](https://github.com/Lambenthan/lego-3d/releases/download/models-v1/LEGO-3D-Start.zip)。用 Node.js 22.22 或更新版本，在包含 `start.mjs` 的目录运行以下命令。
+用 Node.js 22.22 或更新版本运行。仓库包含预构建的轻量包，无需安装 npm 依赖。
 
 ```sh
+git clone https://github.com/Lambenthan/lego-3d.git
+cd lego-3d
 node start.mjs
 ```
 
-打开 [127.0.0.1:4174](http://127.0.0.1:4174/)。启动包已预构建，无需安装 npm 依赖。轻量版内含树屋、欢乐植物等 5 款套装和原创小屋，可在目录点 **只看已安装**。要使用完整模型库，下载同一 Release 的 [library.brk](https://github.com/Lambenthan/lego-3d/releases/download/models-v1/library.brk)，放入解压目录的 `release/`，然后重启。
+打开 [127.0.0.1:4174](http://127.0.0.1:4174/)。轻量版内含树屋、欢乐植物等 5 款套装和原创小屋，可在目录点 **只看已安装**。要使用完整模型库，下载 [models-v1 的 library.brk](https://github.com/Lambenthan/lego-3d/releases/download/models-v1/library.brk)，放入仓库的 `release/`，然后重启。
 
 ## 开发与部署
 
-项目用 **Next.js** 构建静态页面，**Three.js** 在浏览器渲染三维模型。社区模型按需加载，拼搭进度保存在浏览器。仓库自带预构建的轻量包，克隆后也可直接运行 `node start.mjs`。[源码构建、模型包校验与 GitHub Pages 部署](docs/build-and-publish.md)
+项目用 **Next.js** 构建静态页面，**Three.js** 在浏览器渲染三维模型。社区模型按需加载，拼搭进度保存在浏览器。[源码构建、模型包校验与 GitHub Pages 部署](docs/build-and-publish.md)
 
 ## 来源与许可
 

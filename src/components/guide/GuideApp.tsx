@@ -1,5 +1,6 @@
 "use client";
 
+import { useLanguage, localizedHref } from '@/lib/i18n';
 import { quickView } from '@/lib/quick';
 import { asset } from '@/lib/asset';
 import { Suspense, lazy, useCallback, useEffect, useMemo, useReducer, useRef, useState } from "react";
@@ -7,16 +8,17 @@ import Link from "next/link";
 import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import { useMounted } from "@/lib/useMounted";
 import type { Plan } from "@/lib/types";
-import { guideStepDetail } from "@/lib/guide-copy";
+import { guideStepDetail, guideStepTitle } from "@/lib/guide-copy";
 import ModelPicker from "./ModelPicker";
 import { CABIN_PLAN } from "@/lib/brickPlan";
 import { loadLDrawPlan } from "@/lib/ldraw/load-plan";
 import {installed} from '@/lib/ldraw/bundle';
-import {ALL_MODEL_VARIANTS} from "@/lib/model-catalog";
+import {ALL_MODEL_VARIANTS, modelName} from "@/lib/model-catalog";
 const ModelVariants=lazy(()=>import("./ModelVariants"));
 import { getPref, loadProgress, saveProgress, setPref, type Phase, type Progress } from "@/lib/store";
 import StageView, { type StageHandle } from "../StageView";
 import type { StageMode } from "@/engine/stage";
+import LanguageSelect from '../LanguageSelect';
 import { Wordmark } from "../Logo";
 import { BRAND } from "@/lib/brand";
 import { IArrowLeft, IGrid, IHelp, IPause, IPlay, IReplay, IRotate, ISound, ISoundOff } from "../art/Icons";
@@ -51,29 +53,36 @@ function reduce(n:Navigation,a:Action):Navigation {
 }
 
 export default function GuideApp({modelId}:{modelId:string}) {
+  const { t, locale } = useLanguage();
   const [loaded,setLoaded]=useState<{plan:Plan}|null>(null);
-  const [loadError,setLoadError]=useState("");
+  const [failed, setFailed] = useState(false);
+  const known = modelId === "little-cabin" || ALL_MODEL_VARIANTS.some(model => model.id === modelId);
+  const loadError = !known ? t("没有这个模型，请从模型列表选择。") : failed
+    ? t(installed(modelId) ? "模型资源载入失败，请刷新后重试。" : "这款模型需要完整模型库。将 library.brk 放入 release 文件夹，重启后即可拼搭。")
+    : "";
   useEffect(()=>{
     let alive=true;
     const abort=new AbortController();
     const id=modelId;
     const load=async()=>{
-      if(id!=='little-cabin'&&!ALL_MODEL_VARIANTS.some(m=>m.id===id))throw Error('没有这个模型，请从模型列表选择。');
+      if (!known) return null;
       if(installed(id)) void import('@/engine/stage').catch(()=>{});
       if(id==='little-cabin')return CABIN_PLAN;
       return loadLDrawPlan(id,abort.signal);
     };
-    load().then(plan=>{if(alive)setLoaded({plan});}).catch(error=>{if(alive){quickView()?.close(id);setLoadError(String(error.message));}});
+    load().then(plan=>{if (alive && plan) setLoaded({plan});}).catch(error=>{if(alive){quickView()?.close(id);console.error(error);setFailed(true);}});
     return()=>{alive=false;abort.abort();};
-  },[modelId]);
+  },[modelId, known]);
   const selected=ALL_MODEL_VARIANTS.find(v=>v.id===modelId);
   if(!loaded)return <main className="model-load guide-loading" role="status"><p>{BRAND.name}</p>{!loadError&&selected&&
     // eslint-disable-next-line @next/next/no-img-element
-    <img src={asset(`/thumbs/${ALL_MODEL_VARIANTS.find(m=>m.groupNumber===selected.groupNumber)?.id}.avif`)} alt="" width="280" height="202"/>}<h1>{loadError||'正在准备积木模型…'}</h1>{loadError&&<Link className="btn primary" href="/">返回模型首页</Link>}</main>;
+    <img src={asset(`/thumbs/${ALL_MODEL_VARIANTS.find(m=>m.groupNumber===selected.groupNumber)?.id}.avif`)} alt="" width="280" height="202"/>}<h1>{loadError||t("正在准备积木模型…")}</h1>{loadError&&<Link className="btn primary" href={localizedHref("/", locale)}>{t("返回模型首页")}</Link>}</main>;
   return <GuideSession key={loaded.plan.spec.slug} plan={loaded.plan}/>;
 }
 function GuideSession({plan}:{plan:Plan}) {
+  const { t, locale } = useLanguage();
   const total=plan.steps.length,slug=plan.spec.slug!;
+  const name = t(modelName(slug, plan.spec.name));
   const previewOnly=plan.spec.provenance?.guideMode==='preview-only';
   const [nav,dispatch]=useReducer(reduce,{...initial,total});
   const {phase,step,dir,maxStep,reached}=nav;
@@ -114,7 +123,7 @@ function GuideSession({plan}:{plan:Plan}) {
   if(previousNav.phase!==phase||previousNav.step!==step){
     setPreviousNav(nav);setHl(null);setHover3d(null);setMoved(false);setPreview(false);setPaused(false);
   }
-  useEffect(()=>{document.title=phase==='steps'?`第 ${step+1} / ${total} 步，${plan.spec.name} | ${BRAND.name}`:`${plan.spec.name} | ${BRAND.name}`;},[phase,step,total,plan]);
+  useEffect(()=>{document.title=phase==='steps'?t("第 {0} / {1} 步，{2} | {3}", step+1, total, name, BRAND.name):`${name} | ${BRAND.name}`;},[phase,step,total,name,t]);
 
   const next=useCallback(()=>{
     if(phase==='steps'){if(step===total-1)playDone();else playStep();}
@@ -166,43 +175,44 @@ function GuideSession({plan}:{plan:Plan}) {
   const product = ALL_MODEL_VARIANTS.find(model => model.id === slug);
   const theme = PRODUCT_THEMES.find(item => item.id === product?.category);
   const catalogHref = theme ? `/?category=${theme.id}#models` : '/#original';
-  const viewLabel = preview ? '成品对照' : phase === 'cover' || phase === 'done' ? '成品预览' : phase === 'parts' ? '零件平铺' : `${plan.steps[step].assembly?.depth ? "子组件拼搭 · " : ""}第 ${step + 1} 步 / 共 ${total} 步`;
+  const viewLabel = preview ? t("成品对照") : phase === 'cover' || phase === 'done' ? t("成品预览") : phase === 'parts' ? t("零件平铺") : t("{0}第 {1} 步 / 共 {2} 步", plan.steps[step].assembly?.depth ? t("子组件拼搭 · ") : "", step + 1, total);
 
   return <MotionConfig reducedMotion="user"><div className="guide catalog-guide" data-phase={phase}>
-    <a className="guide-skip" href="#guide-workspace">跳到拼搭工作台</a>
+    <a className="guide-skip" href="#guide-workspace">{t("跳到拼搭工作台")}</a>
     <header className="topbar">
-      <Link href="/" className="guide-brand" aria-label={BRAND.homeLabel}><Wordmark/></Link>
-      <Link href="/#models" className="guide-back"><IArrowLeft className="od-icon"/><span>套装目录</span></Link>
+      <Link href={localizedHref("/", locale)} className="guide-brand" aria-label={t(BRAND.homeLabel)}><Wordmark/></Link>
+      <Link href={localizedHref("/#models", locale)} className="guide-back"><IArrowLeft className="od-icon"/><span>{t("套装目录")}</span></Link>
       <div className="tb-actions">
-        <button type="button" className="guide-action" onClick={()=>setPicker(true)}>切换模型</button>
-        <button type="button" className="icon-btn" onClick={()=>setHelp(true)} aria-label="使用指南"><IHelp className="od-icon"/></button>
+        <LanguageSelect />
+        <button type="button" className="guide-action" onClick={()=>setPicker(true)}>{t("切换模型")}</button>
+        <button type="button" className="icon-btn" onClick={()=>setHelp(true)} aria-label={t("使用指南")}><IHelp className="od-icon"/></button>
       </div>
     </header>
-    <div className="guide-context"><nav className="guide-breadcrumb" aria-label="当前位置"><Link href={catalogHref}>{theme?.label ?? '原创模型'}</Link><span aria-hidden="true">/</span><strong>{plan.spec.name}</strong></nav><span className="guide-product-id">{plan.spec.provenance ? `LEGO ${slug.split('-')[0]}` : `${BRAND.latin} ORIGINAL`}<span>拼搭指南</span></span></div>
-    <div className="guide-progressbar"><Stepper previewOnly={previewOnly} phase={phase} step={step} total={total} reached={reached} onJump={p=>{if(p==='cover')setResume(loadProgress(slug));dispatch({type:'goto',phase:p});}}/><div className="guide-progress-actions">{!previewOnly&&<button type="button" className="guide-action" onClick={()=>setOverview(true)}><IGrid className="od-icon"/><span>全部步骤</span></button>}<button type="button" className="icon-btn" onClick={()=>{setSound(!sound);setSoundState(!sound);}} aria-pressed={sound} aria-label={sound?'关闭提示音':'开启提示音'}>{sound?<ISound className="od-icon"/>:<ISoundOff className="od-icon"/>}</button></div></div>
+    <div className="guide-context"><nav className="guide-breadcrumb" aria-label={t("当前位置")}><Link href={localizedHref(catalogHref, locale)}>{theme ? t(theme.label) : t("原创模型")}</Link><span aria-hidden="true">/</span><strong>{name}</strong></nav><span className="guide-product-id">{plan.spec.provenance ? `LEGO ${slug.split('-')[0]}` : `${BRAND.latin} ORIGINAL`}<span>{t("拼搭指南")}</span></span></div>
+    <div className="guide-progressbar"><Stepper previewOnly={previewOnly} phase={phase} step={step} total={total} reached={reached} onJump={p=>{if(p==='cover')setResume(loadProgress(slug));dispatch({type:'goto',phase:p});}}/><div className="guide-progress-actions">{!previewOnly&&<button type="button" className="guide-action" onClick={()=>setOverview(true)}><IGrid className="od-icon"/><span>{t("全部步骤")}</span></button>}<button type="button" className="icon-btn" onClick={()=>{setSound(!sound);setSoundState(!sound);}} aria-pressed={sound} aria-label={sound?t("关闭提示音"):t("开启提示音")}>{sound?<ISound className="od-icon"/>:<ISoundOff className="od-icon"/>}</button></div></div>
     <Suspense fallback={null}><ModelVariants modelId={slug} setNumber={plan.spec.provenance?.setNumber??slug.split("-")[0]}/></Suspense>
     <main className="guide-main" id="guide-workspace" tabIndex={-1}>
-      <section className="sheet" aria-label="积木拼装图">
-        <div className="viewer-heading"><span className="viewer-label">{viewLabel}</span><div className="brick-modes" role="group" aria-label="模型显示方式"><button type="button" className={'chip'+(colored?' on':'')} aria-pressed={colored} onClick={()=>chooseColor(true)}>彩色</button><button type="button" className={'chip'+(!colored?' on':'')} aria-pressed={!colored} onClick={()=>chooseColor(false)}>线稿</button></div></div>
+      <section className="sheet" aria-label={t("积木拼装图")}>
+        <div className="viewer-heading"><span className="viewer-label">{viewLabel}</span><div className="brick-modes" role="group" aria-label={t("模型显示方式")}><button type="button" className={'chip'+(colored?' on':'')} aria-pressed={colored} onClick={()=>chooseColor(true)}>{t("彩色")}</button><button type="button" className={'chip'+(!colored?' on':'')} aria-pressed={!colored} onClick={()=>chooseColor(false)}>{t("线稿")}</button></div></div>
         <div className="stage-viewport">
           <StageView plan={plan} mode={mode} highlight={highlight} colored={colored} paused={paused} speed={slow ? 0.5 : 1} options={{callout:false,interactive:true,loop:false}} onReady={h=>{stage.current=h;setReady(true);}} onHover={setHover3d} onUserView={setMoved} onError={()=>{quickView()?.close(slug);setError(true);}}/>
-          {!ready&&!error&&<div className="brick-loading" role="status">正在准备三维模型…</div>}
-          {error&&<div className="brick-loading brick-error" role="alert">三维画面暂时无法载入。<br/>请使用支持 WebGL 的浏览器刷新重试。</div>}
-          {phase==='parts'&&ready&&!error&&layoutRefs.length===0&&<div className="parts-view-empty" role="status">没有匹配的零件，清空搜索可查看全部。</div>}
-          {phase==='steps'&&!preview&&<div className="viewer-step-badge" aria-hidden="true"><span>本步</span><strong>{String(step+1).padStart(2,'0')}</strong></div>}
+          {!ready&&!error&&<div className="brick-loading" role="status">{t("正在准备三维模型…")}</div>}
+          {error&&<div className="brick-loading brick-error" role="alert">{t("三维画面暂时无法载入。")}<br/>{t("请使用支持 WebGL 的浏览器刷新重试。")}</div>}
+          {phase==='parts'&&ready&&!error&&layoutRefs.length===0&&<div className="parts-view-empty" role="status">{t("没有匹配的零件，清空搜索可查看全部。")}</div>}
+          {phase==='steps'&&!preview&&<div className="viewer-step-badge" aria-hidden="true"><span>{t("本步")}</span><strong>{String(step+1).padStart(2,'0')}</strong></div>}
         </div>
         <div className="viewer-tools">
-          {phase==='steps'&&<div className="stage-ctl" role="group" aria-label="步骤播放控制">
-            <button type="button" className="icon-btn" disabled={!ready||error} onClick={()=>{stage.current?.replay();setPaused(false);}} aria-label={staticStep?"重新定位本步":"重播本步"}><IReplay className="od-icon"/></button>
-            <button type="button" className="icon-btn" disabled={!ready||error||staticStep} onClick={()=>setPaused(p=>!p)} aria-label={paused?'播放动画':'暂停动画'}>{paused?<IPlay className="od-icon"/>:<IPause className="od-icon"/>}</button>
-            <button type="button" className={'pill-btn'+(slow?' on':'')} aria-pressed={slow} disabled={staticStep} onClick={()=>setSlow(!slow)}>慢速</button>
-            <button type="button" className={'pill-btn'+(preview?' on':'')} aria-pressed={preview} onClick={()=>setPreview(!preview)}>{preview?'返回本步':'看成品'}</button>
+          {phase==='steps'&&<div className="stage-ctl" role="group" aria-label={t("步骤播放控制")}>
+            <button type="button" className="icon-btn" disabled={!ready||error} onClick={()=>{stage.current?.replay();setPaused(false);}} aria-label={staticStep?t("重新定位本步"):t("重播本步")}><IReplay className="od-icon"/></button>
+            <button type="button" className="icon-btn" disabled={!ready||error||staticStep} onClick={()=>setPaused(p=>!p)} aria-label={paused?t("播放动画"):t("暂停动画")}>{paused?<IPlay className="od-icon"/>:<IPause className="od-icon"/>}</button>
+            <button type="button" className={'pill-btn'+(slow?' on':'')} aria-pressed={slow} disabled={staticStep} onClick={()=>setSlow(!slow)}>{t("慢速")}</button>
+            <button type="button" className={'pill-btn'+(preview?' on':'')} aria-pressed={preview} onClick={()=>setPreview(!preview)}>{preview?t("返回本步"):t("看成品")}</button>
           </div>}
-          <div className="brick-zoom" role="group" aria-label="模型视角"><button type="button" className="icon-btn" disabled={!ready||error} aria-label="放大模型" onClick={()=>stage.current?.zoom(.82)}>+</button><button type="button" className="icon-btn" disabled={!ready||error} aria-label="缩小模型" onClick={()=>stage.current?.zoom(1.22)}>−</button><button type="button" className="icon-btn" disabled={!ready||error} aria-label="恢复默认视角" onClick={()=>stage.current?.resetView()}><IRotate className="od-icon"/></button></div>
+          <div className="brick-zoom" role="group" aria-label={t("模型视角")}><button type="button" className="icon-btn" disabled={!ready||error} aria-label={t("放大模型")} onClick={()=>stage.current?.zoom(.82)}>+</button><button type="button" className="icon-btn" disabled={!ready||error} aria-label={t("缩小模型")} onClick={()=>stage.current?.zoom(1.22)}>−</button><button type="button" className="icon-btn" disabled={!ready||error} aria-label={t("恢复默认视角")} onClick={()=>stage.current?.resetView()}><IRotate className="od-icon"/></button></div>
         </div>
-        <p className="viewer-hint">{phase==='parts'?`图中显示本页 ${layoutRefs.length} 种零件。搜索或翻页可查看其余零件，实际数量见清单。`:phase==='steps'&&step===0&&!moved?'拖动模型，换个角度看清零件的装入方向。':'拖动旋转 · 滚轮或双指缩放'}</p>
+        <p className="viewer-hint">{phase==='parts'?t("图中显示本页 {0} 种零件。搜索或翻页可查看其余零件，实际数量见清单。", layoutRefs.length):phase==='steps'&&step===0&&!moved?t("拖动模型，换个角度看清零件的装入方向。"):t("拖动旋转 · 滚轮或双指缩放")}</p>
       </section>
-      <aside className="panel" aria-label="拼装指导"><AnimatePresence mode="wait" initial={false}><motion.div key={phase} className="panel-inner" initial={{opacity:0,y:12}} animate={{opacity:1,y:0}} exit={{opacity:0,y:-8}} transition={{duration:.24,ease:[.22,1,.36,1]}}>
+      <aside className="panel" aria-label={t("拼装指导")}><AnimatePresence mode="wait" initial={false}><motion.div key={phase} className="panel-inner" initial={{opacity:0,y:12}} animate={{opacity:1,y:0}} exit={{opacity:0,y:-8}} transition={{duration:.24,ease:[.22,1,.36,1]}}>
         {phase==='cover'&&<CoverPanel plan={plan} via="catalog" resume={resume} onStart={()=>{setMissing(new Set());dispatch({type:'restart'});}} onResume={()=>{if(resume)dispatch({type:'goto',phase:resume.phase==='steps'?'steps':'parts',step:resume.step});}} onReview={()=>setOverview(true)}/>}
         {phase==='parts'&&<PartsPanel plan={plan} onVisiblePartsChange={setLayoutRefs} missing={missing} onToggle={id=>setMissing(s=>{const n=new Set(s);if(n.has(id))n.delete(id);else n.add(id);return n;})} previewOnly={previewOnly} onNext={previewOnly?()=>dispatch({type:"goto",phase:"cover"}):next} onBack={back} onHover={setHl} onMissingHelp={()=>setHelp(true)}/>}
         {phase==='steps'&&<StepPanel plan={plan} index={step} dir={dir} onNext={next} onBack={back} onHover={setHl} onInspectStep={n=>dispatch({type:'goto',phase:'steps',step:n})}/>}
@@ -210,7 +220,7 @@ function GuideSession({plan}:{plan:Plan}) {
       </motion.div></AnimatePresence></aside>
     </main>
     {phase==='done'&&<Confetti/>}
-    <p className="sr-only" aria-live="polite">{phase==='steps'?`第${step+1}步，共${total}步。${plan.steps[step].title}。${guideStepDetail(plan.steps[step].detail)??''}`:phase==='done'?'模型完成了。':''}</p>
+    <p className="sr-only" aria-live="polite">{phase==='steps'?t("第{0}步，共{1}步。{2}。{3}", step+1, total, guideStepTitle(plan, plan.steps[step], t), guideStepDetail(plan.steps[step], t)??''):phase==='done'?t("模型完成了。"):''}</p>
     <AnimatePresence>{picker&&<ModelPicker id={slug} onClose={()=>setPicker(false)}/>}</AnimatePresence>
     <AnimatePresence>{help&&<HelpSheet onClose={()=>setHelp(false)}/>}</AnimatePresence>
     <AnimatePresence>{overview&&<Overview plan={plan} current={step} doneUpTo={maxStep} onPick={i=>{setOverview(false);dispatch({type:'goto',phase:'steps',step:i});}} onClose={()=>setOverview(false)}/>}</AnimatePresence>
@@ -219,9 +229,10 @@ function GuideSession({plan}:{plan:Plan}) {
 
 // The original Bygga stepper, with the tool-free brick flow and Chinese labels.
 function Stepper({phase,step,total,reached,onJump,previewOnly=false}:{previewOnly?:boolean;phase:Phase;step:number;total:number;reached:number;onJump:(p:Phase)=>void}) {
-  const items:{id:Phase;label:string}[]=[{id:'cover',label:'套装介绍'},{id:'parts',label:'准备零件'},{id:'steps',label:'分步拼搭'},{id:'done',label:'完成'}];
+  const { t } = useLanguage();
+  const items:{id:Phase;label:string}[]=[{id:'cover',label:t("套装介绍")},{id:'parts',label:t("准备零件")},{id:'steps',label:t("分步拼搭")},{id:'done',label:t("完成")}];
   const cur=PHASES.indexOf(phase);
-  return <nav className="stepper" aria-label="拼搭进度">{items.filter(it=>!previewOnly||it.id==='cover'||it.id==='parts').map(it=>{
+  return <nav className="stepper" aria-label={t("拼搭进度")}>{items.filter(it=>!previewOnly||it.id==='cover'||it.id==='parts').map(it=>{
     const idx=PHASES.indexOf(it.id),state=idx<cur?'done':idx===cur?'now':'next',can=idx<=reached&&idx!==cur&&it.id!=='done',building=it.id==='steps'&&phase==='steps';
     return <button key={it.id} className={'stp '+state} disabled={!can} onClick={()=>onJump(it.id)} aria-current={state==='now'?'step':undefined}><span>{it.label}</span>{building&&<span className="stp-n">{step+1}/{total}</span>}{state==='now'&&<span className="stp-line" aria-hidden="true"><motion.i initial={false} animate={{scaleX:building?(step+1)/total:1}} transition={{type:'spring',stiffness:160,damping:26}}/></span>}</button>;
   })}</nav>;

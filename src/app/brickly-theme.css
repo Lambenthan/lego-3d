@@ -43,3 +43,33 @@
 .brand-wordmark .brand-name { font-family: var(--font-noto), "PingFang SC", sans-serif; font-size: 23px; font-weight: 800; letter-spacing: .02em; }
 .brand-wordmark .brand-roman { font-family: var(--font-display), sans-serif; font-size: 9px; font-weight: 800; letter-spacing: .08em; opacity: .72; }
 @media (max-width: 900px) { .brand-wordmark .brand-name { font-size: 20px; } .brand-wordmark .brand-roman { font-size: 8px; } }
+
+.language-select {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  min-height: 44px;
+  gap: 6px;
+  padding-inline: 10px 6px;
+  border: 1px solid var(--accent-edge);
+  border-radius: var(--radius);
+  color: var(--ink);
+}
+
+.language-select select {
+  min-height: 42px;
+  max-width: 100%;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: var(--small);
+  cursor: pointer;
+}
+
+.language-select:focus-within {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.brick-error .language-select { margin-bottom: 16px; }

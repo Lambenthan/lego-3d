@@ -5,10 +5,10 @@ function normalize(value: string) {
 }
 
 /** Match the names and identifiers already present in the guide's part data. */
-export function matchesPartSearch(part: PartType | HwType, query: string) {
+export function matchesPartSearch(part: PartType | HwType, query: string, ...aliases: (string | undefined)[]) {
   const fields = "label" in part
     ? [part.name, part.label, part.ldraw?.file, part.sizeCaption]
     : [part.name, part.id, part.spec];
-  const text = normalize(fields.filter(Boolean).join(" "));
+  const text = normalize([...fields, ...aliases].filter(Boolean).join(" "));
   return normalize(query).split(/\s+/).every((word) => text.includes(word));
 }

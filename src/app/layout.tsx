@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { asset } from '@/lib/asset';
 import { BRAND } from "@/lib/brand";
+import { LanguageProvider } from "@/lib/i18n";
 import localFont from "next/font/local";
 import "./globals.css";
 import "./brickly-theme.css";
@@ -27,5 +28,5 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { themeColor: "#f3cc32", width: "device-width", initialScale: 1 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="zh-CN" className={`${noto.variable} ${display.variable}`}><body><div id="fast-layer"/><div id="brick-app" style={{display:"contents"}}>{children}</div></body></html>;
+  return <html lang="zh-CN" className={`${noto.variable} ${display.variable}`}><body><div id="fast-layer"/><div id="brick-app" style={{display:"contents"}}><LanguageProvider>{children}</LanguageProvider></div></body></html>;
 }

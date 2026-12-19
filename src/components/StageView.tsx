@@ -1,5 +1,6 @@
 "use client";
 
+import { useLanguage } from '@/lib/i18n';
 import { quickView } from "@/lib/quick";
 import { useEffect, useRef } from "react";
 import type { Plan } from "@/lib/types";
@@ -42,8 +43,15 @@ export default function StageView({
   colored?: boolean;
   onError?: () => void;
 }) {
+  const { t } = useLanguage();
   const host = useRef<HTMLDivElement>(null);
   const stage = useRef<Stage | null>(null);
+  const label = t("积木三维模型，可以拖动旋转，滚轮或双指缩放");
+  const canvasLabel = useRef(label);
+  useEffect(() => {
+    canvasLabel.current = label;
+    stage.current?.renderer.domElement.setAttribute("aria-label", label);
+  }, [label]);
   const cbs = useRef({ onIntroDone, onHover, onUserView, onReady, onError });
   useEffect(() => {
     cbs.current = { onIntroDone, onHover, onUserView, onReady, onError };
@@ -68,7 +76,7 @@ export default function StageView({
       });
       s.setColored(latest.current.colored);
       s.renderer.domElement.setAttribute("role", "img");
-      s.renderer.domElement.setAttribute("aria-label", "积木三维模型，可以拖动旋转，滚轮或双指缩放");
+      s.renderer.domElement.setAttribute("aria-label", canvasLabel.current);
       const { plan: p } = latest.current;
       if (p) {
         await s.setPlanAsync(p, abort.signal);

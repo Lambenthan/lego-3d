@@ -1,5 +1,6 @@
 import { asset } from '@/lib/asset';
 import catalog from './catalog-data';
+import { messages } from './messages';
 
 export const CATEGORIES = [
   {id:'all', label:'全部模型'}, {id:'nature', label:'自然与植物'},
@@ -45,10 +46,25 @@ export const MODELS = [
     description:'原创演示 · 47 块 · 12 步',source:'',gaps:[] as string[],license:'原创演示'},
 ];
 export type Model = typeof MODELS[number];
+const featuredNames: Record<string, string> = {
+  '21318': '树屋',
+  '10294': '泰坦尼克号',
+  '10276': '罗马斗兽场',
+};
+export function modelName(id: string | undefined, name: string) {
+  return featuredNames[id?.split('-')[0] ?? ''] ?? name;
+}
 export function filterModels(query:string, category:string='all') {
   const words=query.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
-  return MODELS.filter(m => (category==='all'||m.category===category) &&
-    words.every(word => `${m.id} ${m.name} ${m.year} ${m.keywords}`.toLocaleLowerCase().includes(word)));
+  return MODELS.filter(model => {
+    if (category !== 'all' && model.category !== category) return false;
+    if (!words.length) return true;
+    const name = modelName(model.id, model.name);
+    const localized = messages[name];
+    const searchable = [model.id, model.name, name, localized?.en, localized?.ja, model.year, model.keywords]
+      .join(' ').toLocaleLowerCase();
+    return words.every(word => searchable.includes(word));
+  });
 }
 export const modelHref=(id:string)=>`/?model=${encodeURIComponent(id)}`;
 export const previewPath=(id:string, mode?:'line'|'color')=>asset(`/thumbs/${id}${mode?'-'+mode:''}.avif`);
