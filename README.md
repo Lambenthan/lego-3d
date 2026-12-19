@@ -10,14 +10,14 @@ Find a LEGO® set by number, gather the pieces on the parts list, and see where 
 
 ## Featured models
 
-[![The Titanic model in LBricks, showing the hull, decks, and four funnels](docs/media/titanic.webp)](https://lambenthan.github.io/lbricks/?model=10294-1&lang=en)
+[![The Tree House, showing the canopy, cabins, and staircase](docs/media/tree-house.webp)](https://lambenthan.github.io/lbricks/?model=21318-1&lang=en)
 
-**[Titanic 10294](https://lambenthan.github.io/lbricks/?model=10294-1&lang=en)** · 9,114 guide pieces · 2,583 steps
+**[Tree House 21318](https://lambenthan.github.io/lbricks/?model=21318-1&lang=en)** · 2,952 guide pieces · 1,397 steps
 
-| [Colosseum 10276](https://lambenthan.github.io/lbricks/?model=10276-1&lang=en) | [Tree House 21318](https://lambenthan.github.io/lbricks/?model=21318-1&lang=en) |
+| [Titanic 10294](https://lambenthan.github.io/lbricks/?model=10294-1&lang=en) | [Colosseum 10276](https://lambenthan.github.io/lbricks/?model=10276-1&lang=en) |
 | --- | --- |
-| [![The Colosseum, showing its rows of arches and stepped seating](docs/media/colosseum.webp)](https://lambenthan.github.io/lbricks/?model=10276-1&lang=en) | [![The Tree House, showing the canopy, cabins, and staircase](docs/media/tree-house.webp)](https://lambenthan.github.io/lbricks/?model=21318-1&lang=en) |
-| 9,060 guide pieces · 3,631 steps | 2,952 guide pieces · 1,397 steps |
+| [![The Titanic model, showing the hull, decks, and four funnels](docs/media/titanic.webp)](https://lambenthan.github.io/lbricks/?model=10294-1&lang=en) | [![The Colosseum, showing its rows of arches and stepped seating](docs/media/colosseum.webp)](https://lambenthan.github.io/lbricks/?model=10276-1&lang=en) |
+| 9,114 guide pieces · 2,583 steps | 9,060 guide pieces · 3,631 steps |
 
 The full catalog covers **1,451 set numbers and 1,819 community models**. Of those models, 1,364 have step-by-step guides and 455 offer a finished model and parts list. The original [Woodland Cabin](https://lambenthan.github.io/lbricks/?model=little-cabin&lang=en) is a good first build with 47 pieces and 12 steps.
 
@@ -76,6 +76,6 @@ Open [127.0.0.1:4174](http://127.0.0.1:4174/?lang=en). The starter edition inclu
 
 ## Sources and license
 
-LBricks is an independent educational project based on Bygga and community data from LDraw. It is unaffiliated with the LEGO Group. The building steps come from the community and have not been certified through physical assembly. The app code uses the [MIT license](LICENSE), CAD models and parts retain their source licenses, and derived connection, motion, and assembly-view data uses [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+LBricks is an independent learning project based on Bygga and LDraw community data. The app code uses the [MIT license](LICENSE). Models and parts retain their source licenses, and derived assembly data uses [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
-The screenshots and walkthrough were captured in LBricks. The models shown are [Titanic 10294 by Jens Brühl](https://library.ldraw.org/omr/sets/1444), [Colosseum 10276 by Orion Pobursky](https://library.ldraw.org/omr/sets/1381), and [Tree House 21318 by Orion Pobursky](https://library.ldraw.org/omr/sets/1286), all distributed here under CC BY 2.0. [Happy Plants 10349](https://library.ldraw.org/omr/sets/4513) in the starter pack is by **Chris Böhnke (KnightOfTarenta)** and is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See the [model and part credits](https://lambenthan.github.io/lbricks/ldraw/ATTRIBUTION.html) and [NOTICE](NOTICE) for the pinned sources, contributors, and licenses.
+Thank you to the Bygga developers and the LDraw community’s model authors and part maintainers. [Full credits and licenses](https://lambenthan.github.io/lbricks/ldraw/ATTRIBUTION.html) · [NOTICE](NOTICE)

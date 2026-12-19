@@ -10,14 +10,14 @@ LEGO® セット番号でモデルを探し、一覧でパーツをそろえ、�
 
 ## 大型モデル
 
-[![LBricks で描画したタイタニック号。船体、デッキ、4 本の煙突が見える](docs/media/titanic.webp)](https://lambenthan.github.io/lbricks/?model=10294-1&lang=ja)
+[![ツリーハウスの枝葉、小屋、階段](docs/media/tree-house.webp)](https://lambenthan.github.io/lbricks/?model=21318-1&lang=ja)
 
-**[タイタニック号 10294](https://lambenthan.github.io/lbricks/?model=10294-1&lang=ja)** · ガイドのパーツ 9,114 個 · 全 2,583 ステップ
+**[ツリーハウス 21318](https://lambenthan.github.io/lbricks/?model=21318-1&lang=ja)** · ガイドのパーツ 2,952 個 · 全 1,397 ステップ
 
-| [コロッセオ 10276](https://lambenthan.github.io/lbricks/?model=10276-1&lang=ja) | [ツリーハウス 21318](https://lambenthan.github.io/lbricks/?model=21318-1&lang=ja) |
+| [タイタニック号 10294](https://lambenthan.github.io/lbricks/?model=10294-1&lang=ja) | [コロッセオ 10276](https://lambenthan.github.io/lbricks/?model=10276-1&lang=ja) |
 | --- | --- |
-| [![コロッセオのアーチと段状の観客席](docs/media/colosseum.webp)](https://lambenthan.github.io/lbricks/?model=10276-1&lang=ja) | [![ツリーハウスの枝葉、小屋、階段](docs/media/tree-house.webp)](https://lambenthan.github.io/lbricks/?model=21318-1&lang=ja) |
-| ガイドのパーツ 9,060 個 · 全 3,631 ステップ | ガイドのパーツ 2,952 個 · 全 1,397 ステップ |
+| [![タイタニック号の船体、デッキ、4 本の煙突](docs/media/titanic.webp)](https://lambenthan.github.io/lbricks/?model=10294-1&lang=ja) | [![コロッセオのアーチと段状の観客席](docs/media/colosseum.webp)](https://lambenthan.github.io/lbricks/?model=10276-1&lang=ja) |
+| ガイドのパーツ 9,114 個 · 全 2,583 ステップ | ガイドのパーツ 9,060 個 · 全 3,631 ステップ |
 
 完全版には **1,451 のセット番号と 1,819 のコミュニティモデル**が収録されています。うち 1,364 モデルは組み立て手順付きで、455 モデルは完成形とパーツ一覧を確認できます。初めて試すなら、47 個のブロックを 12 ステップで組み立てるオリジナルの [森の小屋](https://lambenthan.github.io/lbricks/?model=little-cabin&lang=ja) が手頃です。
 
@@ -76,6 +76,6 @@ node start.mjs
 
 ## 出典とライセンス
 
-LBricks は Bygga と LDraw のコミュニティデータを基にした独立の学習プロジェクトで、LEGO Group とは関係ありません。手順はコミュニティ由来で、実物の組み立てによる認証はありません。アプリコードは [MIT ライセンス](LICENSE)、CAD モデルとパーツはそれぞれの原典のライセンス、接続・動作・組み立て視点の派生データは [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) に従います。
+LBricks は Bygga と LDraw のコミュニティデータを基にした独立の学習プロジェクトです。アプリコードには [MIT ライセンス](LICENSE)、モデルとパーツには原典のライセンス、組み立て用の派生データには [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) が適用されます。
 
-画像と動画は LBricks で収録しました。掲載モデルは Jens Brühl の [タイタニック号 10294](https://library.ldraw.org/omr/sets/1444)、Orion Pobursky の [コロッセオ 10276](https://library.ldraw.org/omr/sets/1381) と [ツリーハウス 21318](https://library.ldraw.org/omr/sets/1286) です。ここで配布するバージョンには CC BY 2.0 が適用されます。スターター版の [ハッピープランツ 10349](https://library.ldraw.org/omr/sets/4513) は **Chris Böhnke（KnightOfTarenta）** の作品で、[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) が適用されます。[モデルとパーツのクレジット](https://lambenthan.github.io/lbricks/ldraw/ATTRIBUTION.html) と [NOTICE](NOTICE) に出典とライセンスを収録しています。
+Bygga の開発者と、LDraw コミュニティのモデル作者、パーツのメンテナーに感謝します。[クレジットとライセンスの詳細](https://lambenthan.github.io/lbricks/ldraw/ATTRIBUTION.html) · [NOTICE](NOTICE)

@@ -10,14 +10,14 @@
 
 ## 大型模型
 
-[![LBricks 里的泰坦尼克号模型，可见船体、甲板和四座烟囱](docs/media/titanic.webp)](https://lambenthan.github.io/lbricks/?model=10294-1&lang=zh-CN)
+[![树屋的枝叶、小屋与楼梯](docs/media/tree-house.webp)](https://lambenthan.github.io/lbricks/?model=21318-1&lang=zh-CN)
 
-**[泰坦尼克号 10294](https://lambenthan.github.io/lbricks/?model=10294-1&lang=zh-CN)** · 9,114 块教程零件 · 2,583 步
+**[树屋 21318](https://lambenthan.github.io/lbricks/?model=21318-1&lang=zh-CN)** · 2,952 块教程零件 · 1,397 步
 
-| [罗马斗兽场 10276](https://lambenthan.github.io/lbricks/?model=10276-1&lang=zh-CN) | [树屋 21318](https://lambenthan.github.io/lbricks/?model=21318-1&lang=zh-CN) |
+| [泰坦尼克号 10294](https://lambenthan.github.io/lbricks/?model=10294-1&lang=zh-CN) | [罗马斗兽场 10276](https://lambenthan.github.io/lbricks/?model=10276-1&lang=zh-CN) |
 | --- | --- |
-| [![罗马斗兽场的拱门和环形看台](docs/media/colosseum.webp)](https://lambenthan.github.io/lbricks/?model=10276-1&lang=zh-CN) | [![树屋的枝叶、小屋与楼梯](docs/media/tree-house.webp)](https://lambenthan.github.io/lbricks/?model=21318-1&lang=zh-CN) |
-| 9,060 块教程零件 · 3,631 步 | 2,952 块教程零件 · 1,397 步 |
+| [![泰坦尼克号的船体、甲板和四座烟囱](docs/media/titanic.webp)](https://lambenthan.github.io/lbricks/?model=10294-1&lang=zh-CN) | [![罗马斗兽场的拱门和环形看台](docs/media/colosseum.webp)](https://lambenthan.github.io/lbricks/?model=10276-1&lang=zh-CN) |
+| 9,114 块教程零件 · 2,583 步 | 9,060 块教程零件 · 3,631 步 |
 
 完整目录收录 **1,451 个套号、1,819 个社区模型**。其中 1,364 个模型有分步指南，455 个可查看成品和零件。另有一套 [原创林间小屋](https://lambenthan.github.io/lbricks/?model=little-cabin&lang=zh-CN)，47 块积木、12 步，适合第一次试用。
 
@@ -76,6 +76,6 @@ node start.mjs
 
 ## 来源与许可
 
-这是基于 Bygga 和 LDraw 社区数据的独立学习项目，与 LEGO 集团无隶属关系。拼搭步骤来自社区，未经实体装配认证。应用代码采用 [MIT 许可](LICENSE)，CAD 模型和零件各自适用其来源许可，衍生的连接、运动及装配视角数据采用 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)。
+这是基于 Bygga 和 LDraw 社区数据的独立学习项目。应用代码采用 [MIT 许可](LICENSE)，模型和零件遵循各自的来源许可，衍生的装配数据采用 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)。
 
-展示图和录屏采自 LBricks。展示模型为 Jens Brühl 的 [泰坦尼克号 10294](https://library.ldraw.org/omr/sets/1444)，以及 Orion Pobursky 的 [罗马斗兽场 10276](https://library.ldraw.org/omr/sets/1381) 和 [树屋 21318](https://library.ldraw.org/omr/sets/1286)，本项目使用的版本采用 CC BY 2.0。启动包中的 [欢乐植物 10349](https://library.ldraw.org/omr/sets/4513) 由 **Chris Böhnke（KnightOfTarenta）** 创作，采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。各模型的固定来源、作者和许可见 [模型与零件清单](https://lambenthan.github.io/lbricks/ldraw/ATTRIBUTION.html) 和 [NOTICE](NOTICE)。
+感谢 Bygga 开发者和 LDraw 社区的模型作者、零件维护者。[完整署名与许可](https://lambenthan.github.io/lbricks/ldraw/ATTRIBUTION.html) · [NOTICE](NOTICE)
