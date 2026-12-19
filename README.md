@@ -1,53 +1,72 @@
 # LEGO 3D
 
-[打开交互拼搭指南](https://lambenthan.github.io/lego-3d/) · [树屋 21318](https://lambenthan.github.io/lego-3d/?model=21318-1) · [模型与零件署名](https://lambenthan.github.io/lego-3d/ldraw/ATTRIBUTION.html)
+**一本可以转动的乐高拼搭说明书。**
 
-支持 1,451 个套号和 1,819 个社区模型，另有原创小屋。可以按年份、主题、零件数筛选套装，拖动旋转模型，在彩色与线稿之间切换，核对零件并逐步拼搭。
+用套装编号找到模型，按清单备齐零件，再从任意角度看清这一步要装哪几块、装到哪里。支持彩色和线稿，用到一半也可以关掉页面，下次从原来的步骤接着拼。
 
-这是基于 Bygga 及 LDraw 社区数据的独立学习项目，与 LEGO 集团没有隶属关系。保留原作 MIT 许可、字体许可及模型和零件的独立署名。模型步骤来自社区，未经过实体装配认证。应用代码保留 MIT 许可，CAD 数据依各自许可使用，衍生的连接、运动及装配视角数据采用 CC BY-SA 4.0。
+**[打开在线拼搭](https://lambenthan.github.io/lego-3d/)** · [跟着示例拼 10349](https://lambenthan.github.io/lego-3d/?model=10349-1) · [看 33 秒操作演示](docs/media/walkthrough.mp4?raw=1)
 
-## 直接运行
+[![由 LEGO 3D 实时渲染的树屋 21318，可见枝叶、树上的小屋与楼梯](docs/media/tree-house.webp)](https://lambenthan.github.io/lego-3d/?model=21318-1)
 
-解压后，在包含 `start.mjs` 的目录打开终端，使用 Node.js 22.22 或更新版本。
+完整目录收录 **1,451 个套号、1,819 个社区模型**。其中 1,364 个模型有分步指南，455 个可查看成品和零件。另有一套 [原创林间小屋](https://lambenthan.github.io/lego-3d/?model=little-cabin)，47 块积木、12 步，适合第一次试用。
+
+## 33 秒看完一次操作
+
+这段实录用「欢乐植物 10349」走一遍从首页找套装、核对零件、跳到指定步骤，再切换线稿和成品对照的过程。
+
+[![操作动图，在第 73 步慢速重播，切到线稿，再查看两盆欢乐植物的完整成品](docs/media/preview.gif)](docs/media/walkthrough.mp4?raw=1)
+
+## 第一次打开怎么用
+
+### 1. 找到你的套装
+
+在 [套装目录](https://lambenthan.github.io/lego-3d/#models) 右上角输入套号 `10349` 或名称「欢乐植物」，回车后点 **查看拼搭指南**。还没选定套装时，可以用主题、发行年份和零件数缩小范围。卡片会显示教程步数，或者标为「成品预览」。
+
+![套装目录实拍，左侧是主题、年份和零件数筛选，右侧卡片显示套号、零件数和教程步数](docs/media/catalog.jpg)
+
+### 2. 对照清单备零件
+
+打开模型后，点 **准备零件，开始拼搭**。左侧按页平铺零件，右侧列出名称、编号和所需数量。可以输入零件编号 `3795` 试搜。点清单里的零件可标记缺件，再点一次取消。核对完后点 **全部备齐，开始拼搭**。
+
+![欢乐植物的准备零件页面，左侧平铺本页 12 种零件，右侧可按零件编号或名称检索](docs/media/parts.jpg)
+
+### 3. 跟着步骤拼
+
+- **看清要加哪几块。** 彩色模式会保留新增零件的颜色，并淡化已拼好的部分。线稿模式用黄色提示新增零件。图中的标号对应右侧「本步需要」清单。
+- **看清从哪边装。** 拖动模型旋转，滚轮或双指缩放。有动画的步骤可以暂停、慢放或重播。点 **看成品** 可对照整个模型，再点 **返回本步**。
+- **按自己的节奏往下拼。** 点右下角进入下一步，或打开 **全部步骤** 跳到指定步。退出后，进度和缺件标记保存在当前浏览器。再次打开同一模型，点 **继续第 N 步**。
+
+![欢乐植物第 82 步的工作台，左侧彩色枝叶标为本步新增，右侧列出对应零件及数量](docs/media/step.jpg)
+
+<details>
+<summary>桌面快捷键</summary>
+
+| 按键 | 分步拼搭中的操作 |
+| --- | --- |
+| <kbd>←</kbd> / <kbd>→</kbd> | 上一步 / 下一步 |
+| <kbd>Space</kbd> | 下一步 |
+| <kbd>R</kbd> | 重播本步 |
+| <kbd>O</kbd> | 打开全部步骤 |
+| <kbd>?</kbd> | 打开使用指南 |
+
+</details>
+
+## 在本地运行
+
+下载并解压 [LEGO-3D-Start.zip](https://github.com/Lambenthan/lego-3d/releases/download/models-v1/LEGO-3D-Start.zip)。用 Node.js 22.22 或更新版本，在包含 `start.mjs` 的目录运行以下命令。
 
 ```sh
 node start.mjs
 ```
 
-打开 [本机首页](http://127.0.0.1:4174/)。无需运行 npm install。默认只监听本机。轻量版能搜索全部 1,451 个套号，内含树屋 21318、欢乐植物 10349、7808、4837、4838 及原创小屋。目录的「只看已安装」可以筛选可直接拼搭的套装。
+打开 [127.0.0.1:4174](http://127.0.0.1:4174/)。启动包已预构建，无需安装 npm 依赖。轻量版内含树屋、欢乐植物等 5 款套装和原创小屋，可在目录点 **只看已安装**。要使用完整模型库，下载同一 Release 的 [library.brk](https://github.com/Lambenthan/lego-3d/releases/download/models-v1/library.brk)，放入解压目录的 `release/`，然后重启。
 
-从 [GitHub Release](https://github.com/Lambenthan/lego-3d/releases/tag/models-v1) 下载同版本的 `library.brk` 后放在 `release/` 目录，与 `web.brk` 和 `starter.brk` 并列。重启即可使用 1,819 个社区模型，其中 1,364 个有社区步骤，455 个仅支持成品预览和零件查看。首次进入指定模型时才读取它需要的资源。进度保存在当前浏览器。
+## 开发与部署
 
-打开社区模型时，支持 WebGL 2 的浏览器会优先展示可转动的三维预览，后台继续载入精细模型和步骤。拖动时保留当前视角，松开后切换到拼搭工作台。预览按原零件的实际位置和颜色生成，简化了表面细节。首页空闲时会预取树屋预览，光标移到其他套装链接时会按需预取对应预览。启用浏览器省流量模式时跳过预取。
+项目用 **Next.js** 构建静态页面，**Three.js** 在浏览器渲染三维模型。社区模型按需加载，拼搭进度保存在浏览器。仓库自带预构建的轻量包，克隆后也可直接运行 `node start.mjs`。[源码构建、模型包校验与 GitHub Pages 部署](docs/build-and-publish.md)
 
-较大模型在成品视图拖动或缩放时会暂时简化曲面、印花、透明效果和线稿，停止操作后恢复原始精度。浏览器不支持简化时继续使用完整模型。分步拼搭、零件查看和静态导出使用完整数据。
+## 来源与许可
 
-## 在 GitHub Pages 发布
+这是基于 Bygga 和 LDraw 社区数据的独立学习项目，与 LEGO 集团无隶属关系。拼搭步骤来自社区，未经实体装配认证。应用代码采用 [MIT 许可](LICENSE)，CAD 模型和零件各自适用其来源许可，衍生的连接、运动及装配视角数据采用 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)。
 
-使用 LEGO-3D-GitHub 源码包。将解压后含 package.json 的目录内容放在仓库根目录，保留隐藏的 `.github/workflows/pages.yml` 和 `.gitignore`。不要把压缩包本身或整个开发目录当作网站上传。源码包包含预构建的轻量运行文件，不含旧 Git 历史、原始 CAD 或离线装配计算工具。
-
-1. 在仓库 Settings > Pages 中选择 GitHub Actions。
-2. 如需完整站，创建标签为 `models-v1` 的 Release，并在该 Release 附加 `library.brk`。不要把该文件提交到 Git。仓库根目录的 `library.sha256` 固定了这一版模型包的内容。
-3. 进入 Actions > LEGO 3D Pages > Run workflow。完整站保留勾选，轻量站取消勾选。工作流按 Pages 实际路径生成网站，并在完整模式校验模型包。只支持手动触发，推送代码不会自行发布。
-4. 访问部署任务返回的页面地址。访问者只需要浏览器。发布前核对仓库可见性和授权范围。
-
-[Pages 用量限制](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits) 和 [Release 附件说明](https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases)。
-
-## 修改源码后构建
-
-只在源码包中运行。以下命令适用于 macOS 或 Linux，示例站点对应仓库名 lego-3d。用户根站点不设置 NEXT_PUBLIC_BASE_PATH。
-
-```sh
-npm ci
-npm run build
-npm start
-```
-
-`npm run build` 只重建本地启动用的 `release/web.brk`。构建完整静态站时需要模型包，命令如下。
-
-```sh
-NEXT_PUBLIC_BASE_PATH=/lego-3d npm run pages
-node scripts/share/verify-pages.mjs
-```
-
-轻量站使用 `npm run pages:lite`，校验时添加 `--lite`。两个命令都生成 `release/pages/`，会替换先前自动生成的站点。请将输出放在与编译路径匹配的 HTTP 服务下，不能直接双击 index.html。站点内保留 LICENSE.txt、NOTICE.txt、字体许可、ldraw/ATTRIBUTION.md、ldraw/dependencies.json、omr/import-report.json 及 LDraw 许可文本。原始几何源文件保留在制作端，发布版只包含运行所需模型数据、缩略图和来源记录。
+展示图和录屏采自本项目。封面与教程所用模型分别见 [LDraw 树屋 21318](https://library.ldraw.org/omr/sets/1286) 和 [LDraw 欢乐植物 10349](https://library.ldraw.org/omr/sets/4513)。本项目使用的模型版本、作者及零件署名见 [模型与零件清单](https://lambenthan.github.io/lego-3d/ldraw/ATTRIBUTION.html) 和 [NOTICE](NOTICE)。
